@@ -1,0 +1,5 @@
+kind = "design"
+previewPath = "/migration-backup-mockup/"
+title = "Migration Backup (Canvas)"
+version = "1.0.0"
+id = "migration-backup-mockup-sandbox"

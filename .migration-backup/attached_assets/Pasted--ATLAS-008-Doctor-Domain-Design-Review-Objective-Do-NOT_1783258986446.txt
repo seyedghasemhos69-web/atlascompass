@@ -1,0 +1,235 @@
+# ATLAS-008 — Doctor Domain Design Review
+
+## Objective
+
+Do NOT implement Doctor Management.
+
+Do NOT create database tables.
+
+Do NOT write API endpoints.
+
+Do NOT modify existing code.
+
+This task is a domain design exercise.
+
+The goal is to determine the correct long-term architecture for Doctors within Atlas.
+
+The implementation quality of every future capability (Doctors, OPD Schedule, Appointment Navigation, Atlas AI) depends on getting this model correct.
+
+---
+
+# Context
+
+Atlas already contains the following canonical entities:
+
+* Hospital
+* Guide
+* Department
+* Facility
+* Medical Knowledge
+
+These entities are complete and should be considered stable.
+
+The Doctor domain must integrate naturally with them.
+
+---
+
+# Mission
+
+Review the current Atlas architecture and design the Doctor domain.
+
+Think about how doctors exist in real hospitals rather than how a CRUD application would model them.
+
+The design should prioritize:
+
+* Data accuracy
+* Long-term maintainability
+* Minimal future migrations
+* Clean relationships
+* Patient navigation
+
+---
+
+# Questions to Answer
+
+## 1. Domain Model
+
+Should Doctor belong to:
+
+Hospital
+
+Department
+
+Hospital + Department
+
+Or another relationship?
+
+Explain why.
+
+---
+
+## 2. Future Growth
+
+Consider future capabilities:
+
+* OPD Schedule
+* Appointment Information
+* Hospital Directory
+* Atlas AI
+* Search
+* Verification
+
+Recommend a structure that supports these without major schema changes later.
+
+---
+
+## 3. Doctor Lifecycle
+
+What information belongs to the Doctor entity?
+
+What belongs to Hospital?
+
+What belongs to Department?
+
+What belongs to a future OPD Schedule entity?
+
+Separate these responsibilities clearly.
+
+---
+
+## 4. Relationship Design
+
+Recommend the best relationship model.
+
+For example:
+
+Hospital
+
+↓
+
+Department
+
+↓
+
+Doctor
+
+or
+
+Doctor
+
+↓
+
+HospitalDepartment
+
+or another alternative.
+
+Explain trade-offs.
+
+---
+
+## 5. Search
+
+How should Doctor integrate into Atlas Search?
+
+Examples:
+
+Doctor Name
+
+Department
+
+Hospital
+
+Specialization
+
+What search fields should be indexed?
+
+---
+
+## 6. SEO
+
+Recommend the URL structure.
+
+Examples:
+
+/doctors/[slug]
+
+/hospitals/[hospital]/doctors/[slug]
+
+or another approach.
+
+Explain your reasoning.
+
+---
+
+## 7. Public Experience
+
+Without discussing implementation details, describe what information should appear on a Doctor page.
+
+Focus on information that is:
+
+* Stable
+* Useful
+* Trustworthy
+
+Do NOT include speculative or difficult-to-maintain data.
+
+---
+
+## 8. Admin
+
+What information should Atlas administrators manage?
+
+What information should intentionally remain outside Atlas?
+
+---
+
+## 9. Out of Scope
+
+Explicitly identify information that should NOT be stored in Version 1.
+
+Examples:
+
+Patient ratings
+
+Reviews
+
+Appointments
+
+Fees
+
+Private clinic details
+
+Dynamic schedules
+
+Phone numbers
+
+Any other frequently changing information.
+
+---
+
+# Constraints
+
+Do NOT write code.
+
+Do NOT create schemas.
+
+Do NOT generate API endpoints.
+
+Do NOT suggest implementation details yet.
+
+Focus entirely on domain modeling.
+
+---
+
+# Deliverable
+
+Produce a concise design document containing:
+
+1. Recommended Doctor domain model.
+2. Entity relationships.
+3. Future-proof architecture.
+4. Trade-offs considered.
+5. Suggested implementation roadmap.
+6. Any risks or assumptions.
+
+If there are multiple valid approaches, recommend one and explain why it is the best fit for Atlas.

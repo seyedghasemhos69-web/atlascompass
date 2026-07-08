@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "1rPcijt8sGgPzraCqVoHd"
+uri = "file://docs/exports/replitproject1-clean.zip"
+type = "unspecified"
+title = "Atlas Project (Clean Export - 16MB)"

@@ -1,0 +1,194 @@
+ATLAS-011 Editorial Workflow design has now been approved.
+
+The design document at:
+
+docs/ATLAS-011-EDITORIAL-WORKFLOW-DOMAIN-DESIGN.md
+
+is now the canonical reference.
+
+This task is NOT implementation.
+
+This is the final implementation planning review before any code is written.
+
+Do NOT modify any code.
+
+Do NOT create database tables.
+
+Do NOT create migrations.
+
+Do NOT create API endpoints.
+
+Do NOT write frontend components.
+
+Do NOT write pseudocode.
+
+Review the approved design together with the current Atlas architecture.
+
+Review:
+
+- docs/PROJECT_CONTEXT.md
+- docs/ARCHITECTURE.md
+- docs/ENGINEERING_PRINCIPLES.md
+- docs/DEVELOPER_GUIDE.md
+- docs/ROADMAP.md
+- docs/ATLAS-011-EDITORIAL-WORKFLOW-DOMAIN-DESIGN.md
+
+Also review the implementation of ATLAS-001 through ATLAS-010 to understand how Editorial Workflow should integrate with the existing architecture.
+
+----------------------------------------------------
+
+Your objective is to produce an implementation roadmap only.
+
+Think like a lead software architect preparing the implementation.
+
+----------------------------------------------------
+
+Answer the following.
+
+1.
+
+What existing Atlas capabilities will Editorial Workflow integrate with?
+
+For each capability explain:
+
+- whether it needs modification
+- whether it only needs integration
+- whether it remains untouched
+
+----------------------------------------------------
+
+2.
+
+Identify every new concept that will need implementation.
+
+Examples may include:
+
+- Review Queue
+- Today's Work
+- Hospital Review Page
+- Verification helper
+- Cadence engine
+- Source notes
+- Daily digest
+
+Do not design tables.
+
+Simply identify the concepts.
+
+----------------------------------------------------
+
+3.
+
+Break implementation into logical milestones.
+
+The milestones should be independently verifiable.
+
+Each milestone should build on the previous one.
+
+Prefer many small milestones instead of a few large ones.
+
+----------------------------------------------------
+
+4.
+
+For every milestone explain:
+
+- why it exists
+- what it delivers
+- what dependencies it has
+- how it will be verified
+
+----------------------------------------------------
+
+5.
+
+Identify any architectural risks.
+
+Examples:
+
+- duplicated logic
+- tight coupling
+- hidden complexity
+- future migration risks
+- performance concerns
+
+If none exist, explain why.
+
+----------------------------------------------------
+
+6.
+
+Identify anything in the approved design that should intentionally NOT be built during MVP implementation.
+
+----------------------------------------------------
+
+7.
+
+Review the implementation against the existing Atlas philosophy.
+
+Specifically check that it follows:
+
+- Contract First
+- Foundation First
+- Graceful Degradation
+- Founder-first workflow
+- Zero Navigation Principle
+- Every feature must reduce editor workload
+
+Call out any places where implementation could accidentally violate those principles.
+
+----------------------------------------------------
+
+8.
+
+Estimate implementation complexity.
+
+For each milestone classify:
+
+Small
+
+Medium
+
+Large
+
+Explain why.
+
+----------------------------------------------------
+
+9.
+
+Recommend the implementation order.
+
+If any milestone should be split further, recommend doing so.
+
+----------------------------------------------------
+
+10.
+
+Critique your own roadmap.
+
+Identify where you may be overengineering.
+
+Simplify wherever possible.
+
+Remember:
+
+Atlas is maintained by one founder.
+
+Every implementation decision should make daily maintenance easier.
+
+----------------------------------------------------
+
+OUTPUT
+
+Produce a detailed implementation roadmap only.
+
+Do NOT write schema.
+
+Do NOT design database tables.
+
+Do NOT design APIs.
+
+Do NOT write code.
+
+The goal is to leave implementation with zero ambiguity.

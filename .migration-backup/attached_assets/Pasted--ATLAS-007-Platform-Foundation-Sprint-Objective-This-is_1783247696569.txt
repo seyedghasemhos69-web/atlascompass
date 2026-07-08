@@ -1,0 +1,214 @@
+# ATLAS-007 — Platform Foundation Sprint
+
+## Objective
+
+This is an engineering improvement sprint.
+
+Do **NOT** add new business features.
+
+Do **NOT** create new entities.
+
+Do **NOT** change application behavior.
+
+The goal is to improve maintainability by extracting reusable infrastructure from the capabilities that already exist.
+
+Existing capabilities:
+
+* ATLAS-001 Hospital
+* ATLAS-003 Guide
+* ATLAS-004 Department
+* ATLAS-005 Facility
+* ATLAS-006 Medical Knowledge
+
+The application currently works correctly.
+
+Preserve existing functionality.
+
+Prefer incremental improvements over large refactors.
+
+---
+
+# Part 1 — Architecture Review
+
+Before changing any code:
+
+Review the current implementation of:
+
+* Hospitals
+* Guides
+* Departments
+* Facilities
+* Medical Knowledge
+
+Identify repeated patterns.
+
+Only extract code that is clearly reused.
+
+Do NOT create abstractions used by only one capability.
+
+---
+
+# Part 2 — Shared SEO Helper
+
+Review every generateMetadata() implementation.
+
+If appropriate, create a reusable helper in:
+
+lib/seo.ts
+
+The helper should support:
+
+* Dynamic title
+* Dynamic description
+* Sensible fallbacks
+* Open Graph metadata
+
+Do not change SEO behavior.
+
+Only reduce duplication.
+
+---
+
+# Part 3 — Shared Entity Components
+
+Review public entity pages.
+
+If there are repeated presentation patterns, extract reusable components such as:
+
+* EntityHeader
+* EntitySection
+* EntityBadge
+* EntityMetadata
+
+Do not redesign pages.
+
+Do not change layouts.
+
+Only reduce duplicated UI code.
+
+---
+
+# Part 4 — Shared Search Infrastructure
+
+Review Search.
+
+If multiple sections follow the same rendering pattern, extract reusable rendering components or configuration.
+
+Do not change search behavior.
+
+Do not change ranking.
+
+Do not introduce AI.
+
+Maintain the current user experience.
+
+---
+
+# Part 5 — Shared Admin Infrastructure
+
+Review:
+
+* Hospital Admin
+* Guide Admin
+* Department Admin
+* Facility Admin
+* Medical Knowledge Admin
+
+Extract reusable components only where duplication is obvious.
+
+Examples:
+
+* Shared form fields
+* SEO fields
+* Verification fields
+* Status selector
+* Association selector
+
+Do NOT over-engineer.
+
+If abstraction would make the code harder to understand, keep the current implementation.
+
+---
+
+# Part 6 — Documentation
+
+Create or update documentation describing the established engineering conventions.
+
+Suggested documents:
+
+docs/ARCHITECTURE.md
+
+docs/CAPABILITY_TEMPLATE.md
+
+docs/ENGINEERING_PRINCIPLES.md
+
+docs/ROADMAP.md
+
+The documentation should describe the existing architecture.
+
+Do not invent future features.
+
+---
+
+# Part 7 — Technical Debt Review
+
+After improvements, perform a short review.
+
+Answer:
+
+* What duplication was removed?
+* What duplication intentionally remains?
+* What should not be abstracted yet?
+* What should be revisited after several more capabilities?
+
+---
+
+# Constraints
+
+Do NOT:
+
+* Add Doctors
+* Add OPD
+* Add Procedures
+* Add Insurance
+* Add AI
+* Add Authentication
+* Add Authorization
+* Add Database tables
+* Add API endpoints
+* Change database schema
+* Change OpenAPI contracts
+* Introduce unnecessary generic frameworks
+* Rewrite working code simply for style
+
+Prefer small, well-justified improvements.
+
+---
+
+# Verification
+
+Run:
+
+* Workspace typecheck
+* Workspace lint
+
+Confirm:
+
+* Existing functionality is unchanged.
+* Existing routes still work.
+* Existing admin pages still work.
+* Existing search still works.
+* Existing metadata still works.
+
+---
+
+# Deliverables
+
+Provide:
+
+1. Summary of improvements.
+2. Files created.
+3. Files modified.
+4. Architectural decisions.
+5. Remaining technical debt.
+6. Confirmation that no business functionality changed.

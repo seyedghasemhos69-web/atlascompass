@@ -1,0 +1,198 @@
+You are continuing work on Project Atlas.
+
+The engineering scaffold has already been created and verified.
+
+From this point onward, you must behave like a Senior Frontend Engineer working on a production SaaS application.
+
+Your task is to build **only the Atlas Application Shell**.
+
+Do NOT implement business logic.
+
+Do NOT implement AI.
+
+Do NOT implement authentication.
+
+Do NOT implement database schemas.
+
+Do NOT hardcode healthcare workflows.
+
+Do NOT invent product features beyond the requirements below.
+
+## Objective
+
+Create a production-ready application shell that future modules can plug into.
+
+The shell should focus on layout, navigation, routing, reusable components, and user experience—not functionality.
+
+---
+
+## Requirements
+
+### 1. Global Layout
+
+Create a clean, modern layout including:
+
+* Header
+* Main Content Area
+* Footer
+
+The layout must support future authenticated and unauthenticated pages.
+
+---
+
+### 2. Header
+
+Include:
+
+* Atlas logo placeholder
+* Search input placeholder (non-functional)
+* Language selector placeholder
+* Theme toggle placeholder
+* Sign In button placeholder
+
+Do not implement any functionality.
+
+---
+
+### 3. Homepage
+
+Build a professional landing page with placeholder content.
+
+Sections:
+
+* Hero Section
+* "How can Atlas help you today?" section
+* Quick Action Cards
+* Featured Hospitals (placeholder)
+* Popular Healthcare Guides (placeholder)
+* Trust & Privacy section
+* Footer
+
+Quick Action Cards should include:
+
+* Find a Hospital
+* OPD Information
+* Hospital Guides
+* Understand Medical Reports
+
+Cards should only navigate to placeholder routes.
+
+---
+
+### 4. Routing
+
+Create placeholder routes only.
+
+Examples:
+
+/
+
+/hospitals
+
+/guides
+
+/reports
+
+/search
+
+/about
+
+/privacy
+
+/terms
+
+These pages should contain simple placeholder content.
+
+---
+
+### 5. Reusable Components
+
+Create reusable UI components such as:
+
+* Button
+* Card
+* Section Container
+* Page Container
+* Input
+* Search Bar
+* Empty State
+* Loading Skeleton
+* Page Header
+
+Keep components generic.
+
+---
+
+### 6. Design System Foundation
+
+Establish a consistent design foundation.
+
+Define:
+
+* Typography scale
+* Spacing scale
+* Border radius
+* Shadows
+* Responsive breakpoints
+
+Do not spend time polishing visuals.
+
+Focus on consistency and maintainability.
+
+---
+
+### 7. Responsive Design
+
+The application must work well on:
+
+* Mobile
+* Tablet
+* Desktop
+
+Use a mobile-first approach.
+
+---
+
+### 8. Accessibility
+
+Follow accessibility best practices:
+
+* Semantic HTML
+* Keyboard navigation
+* Proper labels
+* Visible focus states
+
+---
+
+### 9. Code Quality
+
+* Keep components small.
+* Avoid duplicated code.
+* Use strict TypeScript.
+* Add concise comments where future modules will integrate.
+
+---
+
+### 10. Important Constraints
+
+Do NOT:
+
+* Create API calls.
+* Create authentication.
+* Create AI chat.
+* Create hospital data.
+* Create fake business logic.
+* Install unnecessary packages.
+
+If functionality depends on future specifications, leave a clear TODO comment.
+
+---
+
+## Deliverables
+
+At the end of the task:
+
+1. Summarize what was built.
+2. Explain how future modules will plug into the application shell.
+3. List any architectural questions that should be answered before implementing business features.
+4. Do not continue beyond the application shell unless explicitly instructed.

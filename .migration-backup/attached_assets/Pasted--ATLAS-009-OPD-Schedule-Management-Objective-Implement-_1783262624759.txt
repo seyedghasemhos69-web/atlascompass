@@ -1,0 +1,337 @@
+# ATLAS-009 — OPD Schedule Management
+
+## Objective
+
+Implement the OPD Schedule capability using the approved architecture from:
+
+docs/ATLAS-009-OPD-SCHEDULE-DOMAIN-DESIGN.md
+
+This is a full implementation capability.
+
+Follow the existing Atlas architecture and patterns established by:
+
+* ATLAS-001 Hospital
+* ATLAS-003 Guide
+* ATLAS-004 Department
+* ATLAS-005 Facility
+* ATLAS-006 Medical Knowledge
+* ATLAS-008 Doctor
+
+Do not invent new architectural patterns.
+
+---
+
+# T001 — Database
+
+Create:
+
+* opd_schedules
+* opd_schedule_slots
+
+Update:
+
+lib/db/src/schema/index.ts
+
+### OPD Schedule
+
+Fields:
+
+* id
+* slug
+* hospitalId (required)
+* departmentId (nullable)
+* doctorAffiliationId (nullable)
+* title
+* registrationRequired
+* onlineRegistrationAvailable
+* notes
+* status
+* verified
+* lastVerifiedAt
+* seoTitle
+* seoDescription
+* createdAt
+* updatedAt
+
+Rules:
+
+* Hospital required.
+* Department optional.
+* Doctor Affiliation optional.
+* At least one of Department or Doctor Affiliation must exist (validate in the API layer).
+* Follow the same timestamp, slug and status conventions used by other Atlas entities.
+
+---
+
+### OPD Schedule Slot
+
+Fields:
+
+* id
+* opdScheduleId
+* dayOfWeek
+* startTime
+* endTime
+* createdAt
+* updatedAt
+
+Rules:
+
+* Multiple slots allowed for one schedule.
+* Multiple shifts per day supported.
+* No recurrence engine.
+* No holiday logic.
+
+Run:
+
+pnpm --filter @workspace/db run push
+
+---
+
+# T002 — OpenAPI
+
+Add:
+
+* OpdSchedule
+* OpdScheduleInput
+* OpdScheduleUpdate
+* OpdScheduleSlot
+* OpdScheduleSlotInput
+
+Endpoints:
+
+GET /opd-schedules
+
+POST /opd-schedules
+
+GET /opd-schedules/published
+
+GET /opd-schedules/{id}
+
+PATCH /opd-schedules/{id}
+
+DELETE /opd-schedules/{id}
+
+GET /opd-schedules/slug/{slug}
+
+GET /opd-schedules/{id}/slots
+
+PUT /opd-schedules/{id}/slots
+
+GET /hospitals/{id}/opd-schedules
+
+GET /departments/{id}/opd-schedules
+
+GET /doctor-affiliations/{id}/opd-schedules
+
+Run:
+
+pnpm --filter @workspace/api-spec run codegen
+
+---
+
+# T003 — Backend
+
+Implement:
+
+* validators/opd-schedule.ts
+* repository
+* routes
+
+Follow the same layering as Departments and Doctors.
+
+Repositories must remain thin.
+
+No business logic.
+
+---
+
+# T004 — Server Data Layer
+
+Create:
+
+artifacts/atlas-next/lib/opd-schedules.ts
+
+Follow the same fetch-wrapper conventions used throughout Atlas.
+
+---
+
+# T005 — Admin
+
+Create:
+
+/admin/opd-schedules
+
+Support:
+
+* CRUD
+* Slots editor
+* Hospital selection
+* Department selection
+* Doctor Affiliation selection
+* Draft / Published
+* Verification
+* SEO fields
+
+Slots editor should support:
+
+Monday
+
+↓
+
+09:00
+
+↓
+
+13:00
+
+↓
+
+Add another slot
+
+Keep UI simple.
+
+---
+
+# T006 — Public Pages
+
+Create:
+
+/opd-schedules/[slug]
+
+Display:
+
+* Hospital
+* Department
+* Doctor (when applicable)
+* Weekly schedule table
+* Registration requirement
+* Online registration availability
+* Notes
+* Related hospital
+* Related department
+
+Create:
+
+* error.tsx
+* not-found.tsx
+
+Follow existing entity page conventions.
+
+---
+
+# T007 — Hospital Integration
+
+Hospital profile should display real OPD schedules.
+
+Replace placeholder OPD content.
+
+---
+
+# T008 — Department Integration
+
+Department page should display OPD schedules.
+
+Hide section if none exist.
+
+---
+
+# T009 — Doctor Integration
+
+Doctor page should display OPD schedules attached to that Doctor Affiliation.
+
+If none exist, hide the section.
+
+---
+
+# T010 — Search
+
+Add OPD Schedule results.
+
+Support matching:
+
+* Hospital
+* Department
+* Doctor
+* Title
+* Notes
+
+No ranking.
+
+Simple substring search.
+
+---
+
+# T011 — Homepage
+
+Do NOT add OPD schedules to the homepage.
+
+---
+
+# T012 — SEO
+
+Follow the Atlas conventions.
+
+Server Components.
+
+Dynamic metadata.
+
+Canonical URLs.
+
+Open Graph.
+
+No JSON-LD.
+
+---
+
+# Constraints
+
+Do NOT implement:
+
+* Appointment booking
+* Tokens
+* Patient queue
+* Calendar recurrence
+* Holiday overrides
+* Doctor leave
+* Weekly rotation
+* Notifications
+* AI
+* Authentication
+
+These belong to future capabilities.
+
+---
+
+# Verification
+
+Run:
+
+* Workspace typecheck
+* Workspace lint
+* End-to-end verification
+
+Verify:
+
+* CRUD
+* Slot management
+* Hospital integration
+* Department integration
+* Doctor integration
+* Search
+* Public pages
+* Metadata
+* Error boundaries
+
+Remove all test data afterwards.
+
+---
+
+# Deliverables
+
+Provide:
+
+1. Summary of implementation.
+2. Architecture decisions.
+3. Future extension points (Registration, Appointments, AI).
+4. Confirmation that nothing outside scope was implemented.

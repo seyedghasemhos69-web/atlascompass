@@ -1,0 +1,186 @@
+You are continuing development of Atlas (Next.js 15).
+
+This task is FEATURE-003: Hospital Profile Experience.
+
+Objective:
+
+Design the complete experience for a hospital profile.
+
+Do NOT implement real hospital data, APIs, databases, authentication, AI, or business logic.
+
+Use placeholder content only.
+
+---
+
+## Route
+
+Create a dynamic route:
+
+/hospital/[slug]
+
+Use a placeholder slug.
+
+---
+
+## Hospital Header
+
+Display:
+
+* Hospital Name (placeholder)
+* City
+* Hospital Type
+* Verified Information badge
+* Last Updated placeholder
+
+---
+
+## Search Inside Hospital
+
+Create a non-functional search bar.
+
+Placeholder:
+
+"Search departments, doctors, OPD..."
+
+Add a TODO for future hospital-specific search.
+
+---
+
+## Quick Actions
+
+Create reusable action cards:
+
+* OPD Information
+* Departments
+* Doctor Directory
+* Registration Guide
+* Lab Reports
+* Emergency
+* Directions
+
+---
+
+## Hospital Overview
+
+Short placeholder description.
+
+---
+
+## Hospital Status
+
+Display placeholder cards:
+
+* OPD Available
+* Emergency 24×7
+* Online Appointment (future)
+* Last Updated
+
+---
+
+## OPD Information
+
+Placeholder cards for:
+
+* General OPD Timing
+* Registration Timing
+* Appointment Method
+
+---
+
+## Departments
+
+Placeholder department cards.
+
+Examples:
+
+* Cardiology
+* Neurology
+* Orthopedics
+* Pediatrics
+
+---
+
+## Doctor Directory
+
+Display generic placeholder cards.
+
+Do NOT invent doctor names.
+
+Include a TODO that doctor information must only come from verified sources.
+
+---
+
+## Facilities
+
+Display icon-based facility cards.
+
+Examples:
+
+* Pharmacy
+* Laboratory
+* Blood Bank
+* Emergency
+* Parking
+* Cafeteria
+* Accessibility
+
+---
+
+## Before You Visit
+
+Cards:
+
+* Documents to Carry
+* Registration Process
+* OPD Tips
+* First-Time Visitor Guide
+
+---
+
+## Healthcare Guides
+
+Placeholder guide cards.
+
+---
+
+## Emergency
+
+Simple emergency information section.
+
+---
+
+## FAQ Preview
+
+Display 3 placeholder FAQs.
+
+---
+
+## Related Hospitals
+
+Placeholder cards only.
+
+---
+
+## Technical Requirements
+
+* Server Components by default.
+* Reuse existing components.
+* Responsive.
+* Accessible.
+* No APIs.
+* No database.
+* No authentication.
+* No AI.
+* No fake hospital information.
+* No new packages.
+
+---
+
+Deliverables
+
+1. Complete Hospital Profile experience.
+2. Reusable components created.
+3. Future integration points.
+4. Summary of architectural decisions.
+
+Stop after FEATURE-003.

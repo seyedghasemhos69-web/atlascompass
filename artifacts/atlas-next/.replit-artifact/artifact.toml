@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/atlas-next/"
+title = "Atlas (Next.js Foundation)"
+version = "1.0.0"
+id = "artifacts/atlas-next"
+
+[[services]]
+name = "web"
+paths = [ "/atlas-next/" ]
+localPort = 3000
+
+[services.development]
+run = "pnpm --filter @workspace/atlas-next run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/atlas-next", "run", "build" ]
+
+[services.production.run]
+args = ["pnpm", "--filter", "@workspace/atlas-next", "run", "start"]
+
+[services.production.run.env]
+PORT = "3000"
+NODE_ENV = "production"
+BASE_PATH = "/atlas-next/"
+
+[services.env]
+PORT = "3000"
+BASE_PATH = "/atlas-next/"

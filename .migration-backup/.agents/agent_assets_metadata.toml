@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "I2AuG_6a7AUXxKqgh8qyN"
+uri = "file://ARCHITECTURE_REVIEW.md"
+type = "text"
+title = "Project Atlas — Architecture Review Report"

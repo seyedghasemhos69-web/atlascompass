@@ -1,0 +1,468 @@
+# ATLAS-006 — Medical Knowledge
+
+## Objective
+
+Build the Medical Knowledge capability for Atlas.
+
+Medical Knowledge is a canonical knowledge entity that explains medical tests, investigations, diagnostic procedures and measurements.
+
+Atlas provides educational information only.
+
+Atlas does NOT diagnose patients.
+
+Atlas does NOT interpret patient-specific reports.
+
+Atlas does NOT provide medical advice.
+
+This capability must follow exactly the architecture established by:
+
+- ATLAS-001 Hospital
+- ATLAS-003 Guide
+- ATLAS-004 Department
+- ATLAS-005 Facility
+
+Do not invent a new architecture.
+
+Reuse existing patterns.
+
+------------------------------------------------------------
+
+# Supported Knowledge Types
+
+Implement a controlled enum (NOT free text).
+
+KnowledgeType
+
+- LABORATORY_TEST
+- IMAGING
+- DIAGNOSTIC_PROCEDURE
+- SCREENING
+- MEASUREMENT
+
+Future types may be added later.
+
+------------------------------------------------------------
+
+# T001 — Database
+
+Create:
+
+medical_knowledge
+
+medical_knowledge_departments
+
+medical_knowledge_guides
+
+Files
+
+lib/db/src/schema/medical-knowledge.ts
+
+lib/db/src/schema/medical-knowledge-departments.ts
+
+lib/db/src/schema/medical-knowledge-guides.ts
+
+Update schema index.
+
+Fields
+
+id
+
+slug
+
+name
+
+knowledgeType
+
+summary
+
+overview
+
+purpose
+
+preparation
+
+howItIsPerformed
+
+seoTitle
+
+seoDescription
+
+status
+
+verified
+
+lastVerifiedAt
+
+createdAt
+
+updatedAt
+
+Important
+
+No patient-specific data.
+
+No report values.
+
+No reference ranges.
+
+No diagnosis.
+
+Relationships
+
+MedicalKnowledge ↔ Departments
+
+MedicalKnowledge ↔ Guides
+
+Many-to-many.
+
+Run
+
+pnpm --filter @workspace/db run push
+
+------------------------------------------------------------
+
+# T002 — OpenAPI
+
+Add schemas
+
+MedicalKnowledge
+
+MedicalKnowledgeInput
+
+MedicalKnowledgeUpdate
+
+MedicalKnowledgeStatus
+
+MedicalKnowledgeType
+
+MedicalKnowledgeDepartmentIds
+
+MedicalKnowledgeGuideIds
+
+Endpoints
+
+GET /medical-knowledge
+
+POST /medical-knowledge
+
+GET /medical-knowledge/published
+
+GET /medical-knowledge/{id}
+
+PATCH /medical-knowledge/{id}
+
+DELETE /medical-knowledge/{id}
+
+GET /medical-knowledge/slug/{slug}
+
+GET /medical-knowledge/{id}/departments
+
+PUT /medical-knowledge/{id}/departments
+
+GET /medical-knowledge/{id}/guides
+
+PUT /medical-knowledge/{id}/guides
+
+Generate code
+
+pnpm --filter @workspace/api-spec run codegen
+
+------------------------------------------------------------
+
+# T003 — API
+
+Create
+
+MedicalKnowledgeRepository
+
+Following the exact pattern used by DepartmentRepository.
+
+Methods
+
+create
+
+update
+
+delete
+
+findById
+
+findBySlug
+
+list
+
+listPublished
+
+listDepartmentsForKnowledge
+
+setDepartmentsForKnowledge
+
+listGuidesForKnowledge
+
+setGuidesForKnowledge
+
+No business logic.
+
+No duplicated code.
+
+------------------------------------------------------------
+
+# T004 — Validation
+
+Create
+
+validators/medical-knowledge.ts
+
+Reuse OpenAPI-generated Zod schemas.
+
+------------------------------------------------------------
+
+# T005 — Routes
+
+Create
+
+routes/medical-knowledge
+
+Follow the same REST conventions as Departments and Facilities.
+
+------------------------------------------------------------
+
+# T006 — Server Data Layer
+
+Create
+
+artifacts/atlas-next/lib/medical-knowledge.ts
+
+Following the same pattern as:
+
+lib/departments.ts
+
+lib/facilities.ts
+
+Never access the database directly.
+
+Always call the API server.
+
+------------------------------------------------------------
+
+# T007 — Admin
+
+Create
+
+/admin/medical-knowledge
+
+Support
+
+List
+
+Create
+
+Edit
+
+Delete
+
+Publish
+
+Department association
+
+Guide association
+
+Simple UI.
+
+No styling work.
+
+------------------------------------------------------------
+
+# T008 — Public Pages
+
+Create
+
+/medical-knowledge
+
+(optional index placeholder)
+
+/medical-knowledge/[slug]
+
+Sections
+
+Name
+
+Knowledge Type
+
+Summary
+
+Overview
+
+Purpose
+
+Preparation
+
+How It Is Performed
+
+Related Departments
+
+Related Guides
+
+Educational Disclaimer
+
+Create
+
+error.tsx
+
+not-found.tsx
+
+Generate metadata using
+
+seoTitle
+
+seoDescription
+
+Fallback correctly.
+
+------------------------------------------------------------
+
+# Educational Disclaimer
+
+Display at the bottom of every Medical Knowledge page.
+
+"This information is provided for educational purposes only and should not replace professional medical advice, diagnosis or treatment. Always consult a qualified healthcare professional regarding your own medical condition."
+
+------------------------------------------------------------
+
+# T009 — Search
+
+Extend search.
+
+Medical Knowledge should appear alongside
+
+Hospitals
+
+Departments
+
+Facilities
+
+Guides
+
+Simple substring matching.
+
+No ranking.
+
+------------------------------------------------------------
+
+# T010 — Hospital Integration
+
+None.
+
+Do not add Medical Knowledge to Hospital pages.
+
+This capability is intentionally independent.
+
+------------------------------------------------------------
+
+# T011 — Homepage
+
+None.
+
+Do not add Medical Knowledge to the homepage.
+
+Patients should discover it through
+
+Search
+
+Departments
+
+Guides
+
+Future AI
+
+------------------------------------------------------------
+
+# SEO
+
+Follow existing Atlas conventions.
+
+Dynamic title
+
+Dynamic description
+
+Canonical URL
+
+OpenGraph metadata
+
+Server Components
+
+No JSON-LD yet.
+
+------------------------------------------------------------
+
+# Constraints
+
+Do NOT implement
+
+Patient uploads
+
+Report interpretation
+
+AI explanations
+
+Normal ranges
+
+High / Low result explanations
+
+Reference values
+
+Doctor recommendations
+
+Appointments
+
+Authentication
+
+Authorization
+
+Comments
+
+Ratings
+
+Images
+
+------------------------------------------------------------
+
+# Success Criteria
+
+Medical Knowledge entity exists.
+
+CRUD API works.
+
+Admin works.
+
+Public page works.
+
+Department relationship works.
+
+Guide relationship works.
+
+Search works.
+
+Metadata works.
+
+Typecheck passes.
+
+Lint passes.
+
+E2E passes.
+
+Clean up all test data.
+
+------------------------------------------------------------
+
+# Final Deliverable
+
+Provide
+
+1. Summary of implementation
+
+2. Architecture decisions
+
+3. Future integration points
+
+4. Confirmation that nothing outside scope was implemented

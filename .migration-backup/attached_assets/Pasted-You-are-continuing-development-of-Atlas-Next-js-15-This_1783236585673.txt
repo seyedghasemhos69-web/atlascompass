@@ -1,0 +1,187 @@
+You are continuing development of Atlas (Next.js 15).
+
+This task is Capability-002: Public Hospital Integration.
+
+Objective:
+
+Connect the existing Hospital Management backend to the public Atlas experience.
+
+The goal is to replace placeholder hospital data with real database data.
+
+Do NOT implement Departments, Doctors, OPD schedules, AI, authentication, or search algorithms.
+
+Only integrate Hospital data.
+
+---
+
+## Phase 1 — Route Standardization
+
+Standardize all public hospital routes.
+
+Replace:
+
+/hospital/[slug]
+
+With:
+
+/hospitals/[slug]
+
+Replace:
+
+/hospital/[slug]/opd
+
+With:
+
+/hospitals/[slug]/opd
+
+Update every internal link accordingly.
+
+---
+
+## Phase 2 — Public Hospital Repository
+
+Create a small server-side data access layer for public hospital queries.
+
+It should expose methods such as:
+
+* getHospitalBySlug(slug)
+* listHospitals()
+* listFeaturedHospitals(limit)
+
+Do not duplicate repository logic.
+
+Reuse the existing backend where appropriate.
+
+---
+
+## Phase 3 — Search Integration
+
+Replace placeholder hospital cards in the Search Results page.
+
+Retrieve hospitals from the database.
+
+Requirements:
+
+* If hospitals exist:
+
+  * Display real hospital names
+  * Display city
+  * Display hospital type
+  * Link to /hospitals/[slug]
+
+* If none exist:
+
+  * Show the existing empty placeholder state.
+
+Leave OPD, Departments, Doctors and Guides as placeholders.
+
+---
+
+## Phase 4 — Hospital Profile
+
+Replace placeholder header information with real hospital data.
+
+Populate:
+
+* Hospital Name
+* City
+* Hospital Type
+* Verified Badge
+* Last Verified Date (if available)
+
+All remaining sections continue using placeholder content.
+
+If the hospital slug does not exist:
+
+Return the Next.js notFound() page.
+
+---
+
+## Phase 5 — OPD Page
+
+Use the same hospital lookup.
+
+Display the real hospital name and location.
+
+Leave all OPD schedules and timings as placeholders.
+
+---
+
+## Phase 6 — Homepage
+
+Replace the Featured Hospitals placeholder section.
+
+Show the latest hospitals from the database.
+
+Display:
+
+* Name
+* City
+* Hospital Type
+
+Link each card to the Hospital Profile.
+
+---
+
+## Phase 7 — SEO
+
+Generate metadata dynamically.
+
+Hospital Profile:
+
+Title:
+
+<Hospital Name> | Atlas
+
+Description:
+
+Placeholder description based on hospital name and city.
+
+Do not implement JSON-LD yet.
+
+---
+
+## Phase 8 — Error Handling
+
+Gracefully handle:
+
+* Missing hospital
+* Empty database
+* Database errors
+
+Never expose stack traces to users.
+
+---
+
+## Constraints
+
+Do NOT implement:
+
+* Departments
+* Doctors
+* OPD schedules
+* AI
+* Authentication
+* Authorization
+* File uploads
+* Search ranking
+
+Reuse existing components wherever possible.
+
+Use Server Components by default.
+
+Keep all public pages fast and SEO-friendly.
+
+---
+
+## Deliverables
+
+1. Public pages use real Hospital data.
+2. Search displays database hospitals.
+3. Homepage Featured Hospitals uses database.
+4. Hospital Profile reads from the database.
+5. OPD page reads the hospital context.
+6. Route migration to /hospitals/[slug] completed.
+7. Summary of integration points for future entities.
+
+Stop after Capability-002.

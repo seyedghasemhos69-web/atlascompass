@@ -1,0 +1,306 @@
+ATLAS-010 — Registration & Patient Journey Domain Design Review
+Objective
+
+This is a domain design review only.
+
+Do NOT implement code.
+
+Do NOT create database tables.
+
+Do NOT create migrations.
+
+Do NOT modify schemas.
+
+Do NOT create API endpoints.
+
+Do NOT update frontend pages.
+
+This task exists only to determine the correct domain model for Registration & Patient Journey.
+
+Context
+
+Atlas currently contains the following completed capabilities:
+
+Hospital
+Guide
+Department
+Facility
+Medical Knowledge
+Learned
+Doctor Affiliation
+OPD Schedule
+OPD Schedule Slots
+
+The platform already supports the navigation flow:
+
+Search
+
+↓
+
+Hospital
+
+↓
+
+Department
+
+↓
+
+Doctor
+
+↓
+
+OPD Schedule
+
+The next step is helping patients understand:
+
+How do I actually visit this hospital?
+
+Real-world observations
+
+Different hospitals provide registration guidance differently.
+
+Examples:
+
+Type A
+
+Hospital-wide registration process
+
+OPD Registration Counter
+Registration Timing
+Required Documents
+
+Applies to almost every department.
+
+Type B
+
+Department-specific registration
+
+Example:
+
+Eye Department requires referral.
+
+Other departments do not.
+
+Type C
+
+OPD-specific instructions
+
+Example:
+
+Cardiology Morning OPD
+
+R
+
+Type D
+
+Online registration
+
+Hospital provides:
+
+Official portal
+Mobile app
+Took
+Appointment instructions
+Type E
+
+Mixed model
+
+Hospital prov.
+
+Certain OPDs override parts of that guidance.
+
+Initial proposal
+
+Current thinking:
+
+Registration Guidance should belong primarily to Hospital.
+
+Future OPD Schedule should be able to override only where necessary.
+
+Example:
+
+Hospital
+
+↓
+
+Registration Guidance
+
+↓
+
+(optional)
+
+ON
+
+Questions
+1
+
+Where should Registration Guidance belong?
+
+Hospital
+
+Department
+
+OPD Schedule
+
+Doctor Affiliation
+
+or another entity?
+
+Explain why.
+
+2
+
+Should Atlas model:
+
+General Hospital Registration
+
+and
+
+OPD-specific Register
+
+as one entity
+
+or two related entities?
+
+3
+
+What information belongs in Registration Guidance?
+
+Examples:
+
+Registration timing
+Counter location
+Online registration
+Walk-in registration
+Documents required
+First visit
+Follow-up visit
+Patient tips
+
+Recommend the minimum useful MVP fields.
+
+4
+
+What should remain out of scope?
+
+Examples:
+
+Live token numbers
+Queue position
+Appointment booking
+Payment
+Notify
+Insurance verification
+Patient login
+
+Explain why.
+
+5
+
+Future compatibility
+
+How should this design support:
+
+Appointment capability
+AI Assistant
+Editorial verification
+OPD overrides
+
+without requiring major schema changes?
+
+6
+
+Editorial workflow
+
+Should Registration Guidance be considered:
+
+Hospital information
+
+or
+
+Editorial content?
+
+Explain the ownership model.
+
+7
+
+Search
+
+Should users shark
+
+AIIMS registration
+AIIMS OPD registration
+Registration documents
+Online OP
+
+find Registration Guidance directly?
+
+Recommend searchable fields.
+
+8
+
+THIS
+
+Should Registration pages exist as:
+
+Separate pages
+
+or
+
+sections inside Hospital pages?
+
+Explain which approach is better for:
+
+Search engines
+User experience
+Edit
+9
+
+Long-term evolution
+
+If Atlas eventually supports:
+
+Appointments
+AI navigation
+Personalized patient guidance
+
+would this Registration model still work?
+
+If not,
+
+recommend a better architecture now.
+
+Constraints
+
+Do NOT implement.
+
+Do NOT modify existing capabilities.
+
+Do NOT create schemas.
+
+Do NOT create routes.
+
+Do NOT generate code.
+
+Challenge assumptions if necessary.
+
+Recommend the simplest architecture that supports:
+
+MVP
+Long-term Atlas growth
+Editorial workflow
+Search
+THIS
+Deliverable
+
+Produce an engineering design document containing:
+
+Recommended domain model
+Entity relationships
+Ownership model
+Future compatibility
+Trade-offs
+Risks
+Final recommendation
+
+If multiple valid approaches exist, recommend the one you believe is the best long-term fit for Atlas and explain why.

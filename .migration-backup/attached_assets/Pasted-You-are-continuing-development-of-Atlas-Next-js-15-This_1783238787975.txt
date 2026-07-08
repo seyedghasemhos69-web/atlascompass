@@ -1,0 +1,242 @@
+You are continuing development of Atlas (Next.js 15).
+
+This task begins Capability-003: Guide Management.
+
+Objective:
+
+Build the complete Guide Management capability.
+
+Guides are reusable healthcare knowledge objects.
+
+A guide must be able to appear on multiple hospital pages without duplicating content.
+
+This capability includes the backend, admin management, public guide pages, and integration with existing Hospital pages.
+
+Do NOT implement AI, Doctors, Departments, OPD schedules, authentication, or permissions.
+
+---
+
+# Phase 1 — Guide Entity
+
+Create the first production-ready Guide entity.
+
+Suggested fields:
+
+* id
+* slug
+* title
+* summary
+* content (rich text or markdown-ready)
+* category
+* status (Draft / Published)
+* seoTitle
+* seoDescription
+* lastVerifiedAt
+* createdAt
+* updatedAt
+
+Do NOT add hospital-specific content inside the guide.
+
+---
+
+# Phase 2 — Guide ↔ Hospital Relationship
+
+Create a relationship between Hospitals and Guides.
+
+A guide may belong to many hospitals.
+
+A hospital may reference many guides.
+
+Design this relationship so guides remain reusable.
+
+---
+
+# Phase 3 — Validation
+
+Create reusable validation schemas for:
+
+* Create Guide
+* Update Guide
+
+---
+
+# Phase 4 — Repository Layer
+
+Implement GuideRepository.
+
+Methods should include:
+
+* create
+* update
+* delete
+* findById
+* findBySlug
+* list
+* listPublished
+* listByHospital
+
+No business logic.
+
+No search ranking.
+
+---
+
+# Phase 5 — REST API
+
+Create Guide CRUD endpoints.
+
+Provide an endpoint that returns published guides for a hospital.
+
+Return JSON only.
+
+---
+
+# Phase 6 — Admin
+
+Create:
+
+/admin/guides
+
+Requirements:
+
+* Guide list
+* Create Guide
+* Edit Guide
+* Delete Guide
+* Publish / Draft status
+* Associate guides with one or more hospitals
+
+Simple interface.
+
+Functionality first.
+
+---
+
+# Phase 7 — Public Guide Page
+
+Create:
+
+/guides/[slug]
+
+Display:
+
+* Guide Title
+* Summary
+* Main Content
+* Last Verified
+* Related Hospitals
+* Related Guides (placeholder for now)
+
+Generate dynamic metadata.
+
+Return notFound() when the guide does not exist.
+
+---
+
+# Phase 8 — Hospital Integration
+
+Replace the placeholder Healthcare Guides section on Hospital Profile pages.
+
+Display related published guides from the database.
+
+If none exist:
+
+Display the existing placeholder state.
+
+Do not duplicate guide content inside Hospital pages.
+
+Only reference the reusable Guide entity.
+
+---
+
+# Phase 9 — Homepage
+
+Replace the placeholder guide section.
+
+Display the latest published guides.
+
+If no guides exist:
+
+Hide the section gracefully.
+
+---
+
+# Phase 10 — Search Integration
+
+Extend the existing search experience.
+
+Search should now include published Guides from the database.
+
+Hospitals continue working exactly as before.
+
+Do not implement ranking.
+
+Simple matching is sufficient.
+
+---
+
+# Phase 11 — SEO Foundation
+
+Generate dynamic metadata.
+
+Guide page title:
+
+<Guide Title> | Atlas
+
+Guide description:
+
+Use the stored SEO description.
+
+If missing:
+
+Generate a fallback from the summary.
+
+Do not implement structured data yet.
+
+---
+
+# Technical Requirements
+
+* Server Components by default.
+* Strict TypeScript.
+* Reuse existing design system.
+* Reuse existing backend architecture.
+* Keep repositories independent.
+* Keep validation independent.
+* Keep APIs thin.
+* Keep components reusable.
+
+---
+
+# Constraints
+
+Do NOT implement:
+
+* AI
+* Authentication
+* Permissions
+* Comments
+* Ratings
+* Rich text editor
+* Media uploads
+* Departments
+* Doctors
+* OPD schedules
+
+Use a simple textarea for guide content.
+
+---
+
+# Deliverables
+
+1. Guide entity.
+2. Guide CRUD API.
+3. Guide Admin.
+4. Public Guide page.
+5. Hospital ↔ Guide relationships.
+6. Homepage integration.
+7. Search integration.
+8. Dynamic metadata.
+9. Summary of future integration points.
+
+Stop after Capability-003.

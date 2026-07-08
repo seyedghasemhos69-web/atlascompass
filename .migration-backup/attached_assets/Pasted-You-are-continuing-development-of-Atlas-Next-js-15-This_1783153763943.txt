@@ -1,0 +1,176 @@
+You are continuing development of Atlas (Next.js 15).
+
+This task is FEATURE-004: Hospital OPD Experience.
+
+Objective:
+
+Create a complete OPD information experience for a hospital.
+
+This is a UI and architecture task only.
+
+Do NOT implement real hospital data, APIs, authentication, AI, databases, or business logic.
+
+Use placeholder content only.
+
+---
+
+## Route
+
+Create a nested route:
+
+/hospitals/[slug]/opd
+
+Update the Hospital Profile page so the "OPD Information" quick action navigates to this route.
+
+---
+
+## Page Structure
+
+### 1. Breadcrumb
+
+Example:
+
+Home
+
+>
+
+Hospitals
+
+>
+
+Hospital Name
+
+>
+
+OPD Information
+
+---
+
+### 2. Page Header
+
+Display:
+
+* Hospital Name (placeholder)
+* OPD Information
+* Verified Information badge
+* Last Updated placeholder
+
+---
+
+### 3. Today's OPD Status
+
+Create placeholder status cards:
+
+* OPD Open
+* Registration Open
+* Online Appointment (Coming Soon)
+* Last Updated
+
+Make it visually distinct.
+
+---
+
+### 4. General OPD Information
+
+Display placeholder cards for:
+
+* General OPD Timings
+* Registration Timings
+* Appointment Methods
+
+---
+
+### 5. Department-wise OPD Schedule
+
+Create placeholder cards for:
+
+* Cardiology
+* Orthopedics
+* Neurology
+* Pediatrics
+
+Each card should eventually support:
+
+* OPD Days
+* OPD Timing
+* Appointment Method
+
+Do NOT invent schedules.
+
+Clearly label all values as placeholders.
+
+---
+
+### 6. Documents to Carry
+
+Create reusable checklist cards.
+
+Examples:
+
+* Government ID
+* Previous Prescriptions
+* Medical Reports
+* Referral Letter (if applicable)
+
+---
+
+### 7. First-Time Patient Guide
+
+Create four small guidance cards:
+
+* Registration
+* Where to Go
+* Waiting Process
+* Consultation Tips
+
+---
+
+### 8. Frequently Asked Questions
+
+Display 4 placeholder FAQs using accessible expandable sections.
+
+---
+
+### 9. Related Healthcare Guides
+
+Reuse existing guide components.
+
+Use placeholder guides only.
+
+---
+
+### 10. Atlas AI (Coming Soon)
+
+Add a simple informational section:
+
+Need help preparing for your OPD visit?
+
+Atlas AI will soon provide personalized guidance.
+
+Do not add chat functionality.
+
+---
+
+## Technical Requirements
+
+* Server Components by default.
+* Reuse existing components wherever possible.
+* Responsive.
+* Accessible.
+* No APIs.
+* No authentication.
+* No AI implementation.
+* No database.
+* No fake hospital-specific information.
+* No new packages.
+
+---
+
+## Deliverables
+
+1. Complete OPD experience.
+2. Updated Hospital Profile navigation.
+3. Reused components wherever possible.
+4. Summary of future backend integration points.
+
+Stop after FEATURE-004.

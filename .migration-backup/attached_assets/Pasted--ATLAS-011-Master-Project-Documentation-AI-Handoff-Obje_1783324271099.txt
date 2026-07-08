@@ -1,0 +1,528 @@
+# ATLAS-011 — Master Project Documentation & AI Handoff
+
+## Objective
+
+This is a documentation capability.
+
+Do NOT implement any features.
+
+Do NOT modify schemas.
+
+Do NOT modify the database.
+
+Do NOT modify the API.
+
+Do NOT modify frontend pages.
+
+Do NOT change business logic.
+
+Do NOT refactor code.
+
+This task exists to create comprehensive project documentation so that any future AI agent or developer can immediately understand Atlas without relying on previous chat history.
+
+The repository itself should become the complete source of truth.
+
+---
+
+# T001 — Create PROJECT_CONTEXT.md
+
+Create:
+
+docs/PROJECT_CONTEXT.md
+
+This document should explain Atlas from the beginning.
+
+Include:
+
+## Vision
+
+Explain what Atlas is.
+
+Explain the long-term mission.
+
+Explain that Atlas is an editorial-first healthcare navigation platform.
+
+---
+
+## Core Philosophy
+
+Document principles including:
+
+- Accuracy over speed
+- Editorial verification
+- Manual approval
+- SEO-first architecture
+- No fake data
+- One source of truth
+- Contract-first development
+- Thin repositories
+- Server Components
+- Graceful degradation
+- Reusable capabilities
+- Future AI assistance (editorial only)
+
+---
+
+## Current Architecture
+
+Explain every major entity and its relationship.
+
+Include a diagram similar to:
+
+Hospital
+
+↓
+
+Departments
+
+↓
+
+Doctor Affiliations
+
+↓
+
+Doctors
+
+↓
+
+OPD Schedule
+
+↓
+
+Registration Guidance
+
+Also include:
+
+Facilities
+
+Guides
+
+Medical Knowledge
+
+Search
+
+Admin
+
+API
+
+Database
+
+---
+
+## Folder Structure
+
+Document the repository layout.
+
+Explain:
+
+artifacts/
+
+atlas-next
+
+api-server
+
+mockup-sandbox
+
+lib/
+
+docs/
+
+scripts/
+
+Explain the responsibility of each folder.
+
+---
+
+## Capability Status
+
+List every completed capability.
+
+Example:
+
+ATLAS-001 Hospital Management ✅
+
+ATLAS-002 Public Hospital Experience ✅
+
+ATLAS-003 Guide Management ✅
+
+ATLAS-004 Department Management ✅
+
+ATLAS-005 Facility Management ✅
+
+ATLAS-006 Medical Knowledge ✅
+
+ATLAS-007 Platform Foundation ✅
+
+ATLAS-008 Doctor Management ✅
+
+ATLAS-009 OPD Schedule Management ✅
+
+ATLAS-010 Registration Guidance ✅
+
+Clearly explain what each capability introduced.
+
+---
+
+## Entity Relationships
+
+Describe:
+
+Hospital
+
+Department
+
+Facility
+
+Guide
+
+Medical Knowledge
+
+Doctor
+
+Doctor Affiliation
+
+OPD Schedule
+
+Schedule Slot
+
+Registration Guidance
+
+Explain ownership.
+
+Explain why these relationships were chosen.
+
+---
+
+## Current Patient Journey
+
+Document the complete patient flow.
+
+Search
+
+↓
+
+Hospital
+
+↓
+
+Department
+
+↓
+
+Doctor
+
+↓
+
+OPD Schedule
+
+↓
+
+Registration Guidance
+
+↓
+
+Visit Hospital
+
+---
+
+## Search
+
+Explain what entities are searchable.
+
+Explain why search is intentionally simple today.
+
+Document future improvements.
+
+---
+
+## SEO Strategy
+
+Explain:
+
+Server Components
+
+Metadata
+
+Canonical URLs
+
+Open Graph
+
+Future JSON-LD
+
+Future Sitemap
+
+Future Internal Linking
+
+Explain that Atlas is designed for long-term search engine authority.
+
+---
+
+## Editorial Strategy
+
+Explain:
+
+Manual verification
+
+Trusted sources
+
+Hospital-first editing
+
+No automated publishing
+
+Future AI suggestions
+
+Human approval required
+
+---
+
+## Future Roadmap
+
+List future capabilities in priority order.
+
+Editorial Workflow
+
+Production Readiness
+
+Authentication
+
+Images
+
+Structured Data
+
+Performance
+
+Accessibility
+
+AI Editorial Assistant
+
+Launch
+
+---
+
+## Things Intentionally Not Built
+
+Document why Atlas does not yet include:
+
+Appointments
+
+Payments
+
+Ratings
+
+Reviews
+
+Notifications
+
+Patient Login
+
+Insurance
+
+Queue Management
+
+Live Availability
+
+---
+
+## Engineering Principles
+
+Explain recurring implementation patterns.
+
+Schema
+
+↓
+
+OpenAPI
+
+↓
+
+Generated Zod
+
+↓
+
+Repository
+
+↓
+
+Routes
+
+↓
+
+Server Data Layer
+
+↓
+
+Admin
+
+↓
+
+Public Integration
+
+↓
+
+Search
+
+Explain why this pattern must continue.
+
+---
+
+## Verification Process
+
+Explain the expected workflow for every capability.
+
+Design
+
+↓
+
+Review
+
+↓
+
+Implementation
+
+↓
+
+Typecheck
+
+↓
+
+Lint
+
+↓
+
+Manual Verification
+
+↓
+
+Cleanup Test Data
+
+---
+
+# T002 — Create DEVELOPER_GUIDE.md
+
+Create:
+
+docs/DEVELOPER_GUIDE.md
+
+Document:
+
+Coding standards
+
+Architecture rules
+
+Folder conventions
+
+Naming conventions
+
+How new capabilities are implemented
+
+Common mistakes to avoid
+
+How to test
+
+How to verify
+
+How to keep consistency
+
+---
+
+# T003 — Create EDITORIAL_GUIDE.md
+
+Create:
+
+docs/EDITORIAL_GUIDE.md
+
+Document:
+
+Editorial philosophy
+
+Verification workflow
+
+Trusted sources
+
+Hospital information standards
+
+Doctor information standards
+
+Registration information standards
+
+SEO writing standards
+
+Content quality standards
+
+Manual approval process
+
+Future AI editorial workflow
+
+---
+
+# T004 — Review Existing Documentation
+
+Review:
+
+README.md
+
+replit.md
+
+ARCHITECTURE.md
+
+ENGINEERING_PRINCIPLES.md
+
+ROADMAP.md
+
+CAPABILITY_TEMPLATE.md
+
+Update them only if they contradict the current project.
+
+Do not rewrite them unnecessarily.
+
+Avoid duplication.
+
+---
+
+# T005 — Final Architecture Review
+
+Review the repository.
+
+Identify:
+
+Unused files
+
+Outdated comments
+
+Old TODOs
+
+References to deleted architecture
+
+References to deleted atlas-web
+
+Documentation inconsistencies
+
+Do not fix code.
+
+Only document findings.
+
+---
+
+# Deliverables
+
+Provide:
+
+1.
+
+Summary of all documentation created.
+
+2.
+
+Any inconsistencies discovered.
+
+3.
+
+Suggestions for future documentation improvements.
+
+4.
+
+Confirmation that no application code, schema, API, or frontend logic was modified.
+
+---
+
+This capability should leave Atlas in a state where a completely new AI agent can understand the entire project simply by reading the repository.

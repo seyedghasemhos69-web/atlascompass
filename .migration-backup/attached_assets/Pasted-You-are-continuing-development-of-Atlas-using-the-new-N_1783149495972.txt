@@ -1,0 +1,139 @@
+You are continuing development of Atlas using the new Next.js 15 project.
+
+This task is FEATURE-001: Atlas Homepage Experience.
+
+Objective:
+
+Build a production-quality homepage that helps users immediately begin their healthcare journey.
+
+Important:
+
+Do NOT implement business logic.
+
+Do NOT implement authentication.
+
+Do NOT call APIs.
+
+Do NOT create AI chat.
+
+Do NOT use fake hospital data.
+
+Only build the user experience.
+
+Requirements:
+
+1. Hero Section
+
+Display the heading:
+
+"How can Atlas help you today?"
+
+Add a short supporting sentence explaining that Atlas helps people navigate healthcare with trustworthy guidance.
+
+Include a large search input.
+
+The search should be visually complete but non-functional.
+
+Add a TODO comment explaining where the future search module will connect.
+
+---
+
+2. Quick Actions
+
+Create four reusable action cards.
+
+Cards:
+
+* Find Hospital
+* OPD Information
+* Hospital Guides
+* Understand Medical Reports
+
+Each card links to its placeholder page.
+
+Cards should be reusable components.
+
+---
+
+3. Popular Searches
+
+Create a section that displays placeholder chips.
+
+Example:
+
+AIIMS Delhi
+
+SMS Hospital Jaipur
+
+Apollo Hospitals
+
+Medical Reports
+
+OPD Registration
+
+Use placeholder content only.
+
+---
+
+4. Trust Section
+
+Create a clean section explaining Atlas principles.
+
+Topics:
+
+* Verified Information
+* Privacy First
+* Patient Focused
+
+Keep the design simple.
+
+---
+
+5. Healthcare Guides
+
+Display placeholder guide cards.
+
+Examples:
+
+* How OPD Registration Works
+* Understanding Blood Test Reports
+* Preparing for Your Hospital Visit
+
+Do not create guide pages.
+
+Only placeholders.
+
+---
+
+6. Footer
+
+Include:
+
+About
+
+Privacy
+
+Terms
+
+Contact (placeholder)
+
+---
+
+Technical Requirements
+
+* Use Server Components whenever possible.
+* Reuse existing UI components.
+* Follow the existing design system.
+* Ensure full responsiveness.
+* Follow accessibility best practices.
+* Do not install packages.
+* Do not introduce business logic.
+
+Deliverables
+
+* Homepage implementation
+* Summary of reusable components created
+* Future integration points
+* Any architectural observations
+
+Stop after completing FEATURE-001.

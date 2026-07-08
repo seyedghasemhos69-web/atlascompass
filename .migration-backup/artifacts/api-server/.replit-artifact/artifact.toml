@@ -1,0 +1,5 @@
+kind = "api"
+previewPath = "/migration-backup-api/"
+title = "Migration Backup (API Server)"
+version = "1.0.0"
+id = "migration-backup-api-server"

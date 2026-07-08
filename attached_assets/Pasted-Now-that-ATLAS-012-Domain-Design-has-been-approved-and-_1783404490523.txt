@@ -1,0 +1,123 @@
+Now that ATLAS-012 Domain Design has been approved and frozen, create the implementation roadmap.
+
+This is an implementation planning exercise only.
+
+Do NOT implement anything.
+
+Do NOT modify schema.
+
+Do NOT write migrations.
+
+Do NOT edit API routes.
+
+Do NOT write frontend code.
+
+-------------------------------------------------------
+FIRST REVIEW
+-------------------------------------------------------
+
+Review:
+
+- docs/ATLAS-012-EVIDENCE-SOURCE-MANAGEMENT-DOMAIN-DESIGN.md
+- docs/PROJECT_CONTEXT.md
+- docs/ARCHITECTURE.md
+- docs/ENGINEERING_PRINCIPLES.md
+
+Review the current implementation of ATLAS-001 through ATLAS-011.
+
+-------------------------------------------------------
+GOAL
+-------------------------------------------------------
+
+Produce a detailed implementation roadmap for ATLAS-012.
+
+Identify every place in the existing system that must change.
+
+Recommend the safest implementation order.
+
+Follow Atlas engineering principles:
+
+- Contract First
+- Foundation First
+- Founder First
+- Zero Navigation
+- Graceful Degradation
+
+-------------------------------------------------------
+ANALYZE
+-------------------------------------------------------
+
+Review:
+
+1. Existing database schema
+2. Existing editorial workflow
+3. Existing verification fields
+4. Existing Hospital Review Page
+5. Existing Today's Work page
+6. Existing admin pages
+7. Existing OpenAPI specification
+8. Existing repositories
+9. Existing frontend architecture
+
+-------------------------------------------------------
+IDENTIFY
+-------------------------------------------------------
+
+For each required change explain:
+
+- what changes
+- why
+- dependencies
+- implementation risk
+
+-------------------------------------------------------
+BREAK THE WORK INTO MILESTONES
+-------------------------------------------------------
+
+Recommend small milestones.
+
+Each milestone should be independently testable.
+
+Avoid giant milestones.
+
+-------------------------------------------------------
+SEQUENCE
+-------------------------------------------------------
+
+Recommend the safest build order.
+
+Explain why each milestone comes before the next.
+
+-------------------------------------------------------
+RISKS
+-------------------------------------------------------
+
+Identify:
+
+- schema risks
+- migration risks
+- UI risks
+- editorial workflow risks
+- future AI integration risks
+
+-------------------------------------------------------
+SELF CRITIQUE
+-------------------------------------------------------
+
+Challenge your own roadmap.
+
+Identify anything that looks unnecessarily complicated.
+
+Recommend simplifications where possible.
+
+-------------------------------------------------------
+OUTPUT
+-------------------------------------------------------
+
+Produce:
+
+docs/ATLAS-012A-IMPLEMENTATION-ROADMAP.md
+
+Roadmap only.
+
+No implementation.

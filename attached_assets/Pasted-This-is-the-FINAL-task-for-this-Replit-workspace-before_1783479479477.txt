@@ -1,0 +1,269 @@
+This is the FINAL task for this Replit workspace before I continue Atlas development on another Replit account.
+
+This is NOT a feature implementation.
+
+This is NOT a refactor.
+
+This is NOT a redesign.
+
+Treat this as a production handover.
+
+Failure is NOT acceptable.
+
+==================================================
+PRIMARY GOAL
+==================================================
+
+Prepare Atlas for migration with ZERO code loss and ZERO database loss.
+
+I will manually:
+
+- create a new GitHub repository
+- connect git
+- push the project
+- create a new Replit
+- restore the database
+
+Do NOT perform any GitHub operations.
+
+Do NOT push anything.
+
+==================================================
+IMPORTANT RULES
+==================================================
+
+DO NOT implement new features.
+
+DO NOT modify existing code.
+
+DO NOT refactor.
+
+DO NOT redesign the UI.
+
+DO NOT change database schema.
+
+DO NOT install packages.
+
+DO NOT regenerate code unless absolutely required.
+
+DO NOT perform unnecessary file reads.
+
+Use the current project state.
+
+Keep tool usage minimal.
+
+==================================================
+PHASE 1 — PROJECT HEALTH CHECK
+==================================================
+
+Perform a final audit.
+
+Verify:
+
+- project structure is complete
+- package manager
+- workspace configuration
+- turbo configuration
+- drizzle configuration
+- OpenAPI configuration
+- build scripts
+- no accidental temporary files
+- no missing generated files
+
+Report only problems.
+
+==================================================
+PHASE 2 — DATABASE BACKUP
+==================================================
+
+Create a FULL PostgreSQL backup.
+
+The backup must include:
+
+- schema
+- tables
+- indexes
+- constraints
+- foreign keys
+- sequences
+- all application data
+
+Verify the backup completed successfully.
+
+Report:
+
+- filename
+- file size
+- restore command
+
+Do not modify database contents.
+
+==================================================
+PHASE 3 — ENVIRONMENT AUDIT
+==================================================
+
+List every required environment variable.
+
+Do NOT print secret values.
+
+Only print variable names.
+
+Clearly identify which variables must be recreated manually after migration.
+
+==================================================
+PHASE 4 — MIGRATION PREPARATION
+==================================================
+
+I will manually create:
+
+- a new GitHub repository
+- a new Replit workspace
+
+Do NOT interact with GitHub.
+
+Instead verify:
+
+- no required files are outside git
+- no important generated files are missing
+- no folders should accidentally be excluded
+- no project assets are missing
+- documentation required for continuing development exists
+
+If anything should NOT be copied into the new repository, explain why.
+
+If anything MUST be copied manually, report it.
+
+==================================================
+PHASE 5 — CREATE MIGRATION GUIDE
+==================================================
+
+Create:
+
+docs/MIGRATION-CHECKLIST.md
+
+Assume:
+
+- GitHub repository already exists.
+- New Replit already exists.
+
+Document only the remaining steps.
+
+Include:
+
+1. Clone or import Atlas into the new Replit.
+
+2. Install dependencies.
+
+3. Create a new PostgreSQL database.
+
+4. Restore the SQL backup.
+
+5. Configure environment variables.
+
+6. Run any required code generation.
+
+7. Start every service.
+
+8. Verify Atlas.
+
+Include every required terminal command.
+
+==================================================
+PHASE 6 — POST MIGRATION VERIFICATION
+==================================================
+
+Create a verification checklist.
+
+Include:
+
+□ Homepage loads
+
+□ API server starts
+
+□ Next.js starts
+
+□ Database connected
+
+□ Editorial Queue works
+
+□ Hospital Review works
+
+□ Source Management works
+
+□ Guides work
+
+□ Doctors work
+
+□ Departments work
+
+□ Facilities work
+
+□ OPD Schedules work
+
+□ Registration Guidance works
+
+□ No missing tables
+
+□ No missing environment variables
+
+□ No missing routes
+
+□ No build errors
+
+==================================================
+PHASE 7 — FINAL ENGINEERING REVIEW
+==================================================
+
+Pretend another engineering team will continue Atlas tomorrow.
+
+List anything that could make the migrated project behave differently.
+
+Consider:
+
+- generated code
+- ignored files
+- uploads/assets
+- environment variables
+- workspace configuration
+- build scripts
+- code generation
+- database restore order
+- manual setup
+
+Report every risk, even if small.
+
+==================================================
+PHASE 8 — MIGRATION READINESS
+==================================================
+
+Give Atlas a migration readiness score out of 100.
+
+Evaluate:
+
+- Codebase
+- Database
+- Documentation
+- Environment
+- Build System
+- Workspace
+- Migration Risk
+
+For every point deducted, explain why.
+
+Finally answer:
+
+1. Is Atlas safe to migrate?
+
+2. Is the database backup verified?
+
+3. Is any manual work still required?
+
+4. Is there any remaining migration risk?
+
+5. If you personally owned Atlas, would you approve this migration today?
+
+Answer YES or NO with a short explanation.
+
+Stop after the report.
+
+Do not perform any feature development.

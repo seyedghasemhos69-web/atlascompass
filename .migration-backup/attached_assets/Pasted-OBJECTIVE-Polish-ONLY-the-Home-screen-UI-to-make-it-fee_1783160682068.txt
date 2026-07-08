@@ -1,0 +1,263 @@
+OBJECTIVE
+
+Polish ONLY the Home screen UI to make it feel like a premium study app before Version 1.0 release.
+
+This is a UI/UX improvement only.
+
+Do NOT add new features.
+
+Do NOT modify backend logic.
+
+Do NOT modify APIs.
+
+Do NOT modify database schema.
+
+Do NOT modify business logic.
+
+====================================================
+
+IMPORTANT
+
+- Do NOT use task agents.
+- Do NOT explore the repository.
+- Work only inside THIS repository.
+- Read ONLY the Home screen and its directly related UI components.
+- Maximum 6 files initially.
+- Read additional files ONLY if absolutely required.
+- Reuse existing components whenever possible.
+- Do NOT refactor unrelated code.
+- Typecheck ONLY the modified mobile package.
+
+====================================================
+
+DESIGN GOAL
+
+The Home screen should immediately feel like a modern premium study platform.
+
+The first impression should be:
+
+"I can immediately continue studying."
+
+The focus must be on content, not profile information.
+
+Use the attached reference only as design inspiration.
+
+Do NOT copy it exactly.
+
+Keep our own design language.
+
+====================================================
+
+HOME LAYOUT
+
+Maintain this order:
+
+1. Greeting
+
+2. Points & Level
+
+3. Continue Browsing
+
+4. Recently Added
+
+5. Latest Previous Year Papers
+
+6. Latest Study Materials
+
+7. Collapsible Profile
+
+====================================================
+
+VISUAL IMPROVEMENTS
+
+Improve spacing throughout.
+
+Increase visual hierarchy.
+
+Reduce unnecessary whitespace.
+
+Improve card shadows.
+
+Improve corner radius consistency.
+
+Improve typography.
+
+Use better icon sizing.
+
+Improve section spacing.
+
+Use consistent padding.
+
+Avoid oversized empty areas.
+
+====================================================
+
+RESOURCE CARDS
+
+The current cards feel too narrow and empty.
+
+Redesign them.
+
+Requirements:
+
+• Horizontal scrolling cards
+
+• Better aspect ratio
+
+• Better use of available width
+
+• Resource type badge
+
+Examples:
+
+PYQ
+
+NOTES
+
+SYLLABUS
+
+PPT
+
+LAB
+
+Display:
+
+• Title
+
+• Subject code
+
+• Small metadata (pages/file type/year if available)
+
+• Optional download/open icon
+
+Cards should feel information-rich without becoming crowded.
+
+====================================================
+
+CONTINUE BROWSING
+
+Redesign this card.
+
+Include:
+
+• Subject icon
+
+• Subject name
+
+• Subject code
+
+• Semester
+
+• Progress bar
+
+• Percentage
+
+• Continue arrow/button
+
+Make it feel like the primary CTA.
+
+====================================================
+
+SECTION HEADERS
+
+Each section should have:
+
+Title
+
+Optional "View All" action
+
+Better spacing
+
+====================================================
+
+MICRO ANIMATIONS
+
+Only lightweight animations.
+
+Examples:
+
+• Fade in
+
+• Slight card elevation on press
+
+• Scale animation on touch
+
+• Smooth expand/collapse for Profile
+
+Avoid heavy animations.
+
+Performance is more important than flashy effects.
+
+====================================================
+
+EMPTY STATES
+
+Never show "Coming Soon".
+
+If there is no data:
+
+Show a clean empty state with an icon and a friendly message.
+
+====================================================
+
+KEEP FROZEN
+
+Authentication
+
+Upload
+
+Library backend
+
+Admin Portal
+
+Rewards
+
+Notifications
+
+Analytics
+
+Database
+
+API
+
+Business logic
+
+====================================================
+
+VERIFY
+
+Verify only:
+
+✓ Home loads correctly
+
+✓ Continue Browsing works
+
+✓ Recently Added works
+
+✓ Latest PYQs work
+
+✓ Latest Study Materials work
+
+✓ Profile expands/collapses
+
+✓ Existing navigation still works
+
+====================================================
+
+TYPECHECK
+
+Typecheck ONLY the modified mobile package.
+
+====================================================
+
+OUTPUT ONLY
+
+- Files modified
+
+- UI improvements
+
+- Verification
+
+- TypeScript status
+
+Then STOP.

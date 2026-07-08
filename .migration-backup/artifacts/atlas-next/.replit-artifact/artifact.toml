@@ -1,0 +1,6 @@
+kind = "web"
+  previewPath = "/migration-backup-atlas-next/"
+  title = "Migration Backup (Atlas Next.js)"
+  version = "1.0.0"
+  id = "migration-backup-atlas-next"
+  

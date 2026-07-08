@@ -1,0 +1,6 @@
+- [ESLint react-hooks config in this workspace](eslint-react-hooks-config.md) — full `recommended` preset is too strict for vendored scaffold code; curated subset used instead.
+- [eslint-config-next breaks root ESLint 10](nextjs-eslint-config-next-incompatibility.md) — drop Next.js's generated eslint.config.mjs, rely on shared root config, ignore `.next/**`.
+- [Hospital Management backend foundation](hospital-management-backend.md) — entity/validator/repository layering pattern, and how atlas-next calls the sibling API server via `/api`.
+- [Registration Guidance domain rules](registration-guidance-domain.md) — XOR ownership (Hospital or OPD Schedule, never both/neither) + whole-row precedence, not field merging.
+- [Atlas-next shared infrastructure](atlas-next-shared-infra.md) — format-date, seo helpers, EntityHeader, EntitySection, AdminSeoFields, AdminStatusSelect — use these for all future capability pages.
+- [Empty DB / stale canvas iframes look like bugs](db-seeding-and-stale-canvas-iframes.md) — check `curl /api/<entity>` for empty tables and ask for an iframe refresh before deep debugging.

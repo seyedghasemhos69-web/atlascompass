@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens intentionally mirror the color/radius language used by the
+ * existing Vite app (artifacts/atlas-web/src/index.css) so the two
+ * frontends feel like the same product during the transition period. See
+ * components/README.md for the open decision on whether to formalize this
+ * as a shared design-tokens package later.
+ *
+ * Only light mode is defined for now — no theme toggle exists yet in this
+ * app, so a dark-mode variant would be unused code.
+ */
+:root {
+  --background: 40 33% 98%;
+  --foreground: 220 30% 10%;
+  --border: 220 15% 90%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 220 30% 10%;
+  --card-border: 220 15% 90%;
+
+  --primary: 183 100% 25%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 150 20% 90%;
+  --secondary-foreground: 183 100% 20%;
+
+  --muted: 220 15% 94%;
+  --muted-foreground: 220 15% 45%;
+
+  --accent: 40 40% 90%;
+  --accent-foreground: 183 100% 25%;
+
+  --input: 220 15% 85%;
+  --ring: 183 100% 25%;
+
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --font-sans: var(--font-plus-jakarta-sans);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}

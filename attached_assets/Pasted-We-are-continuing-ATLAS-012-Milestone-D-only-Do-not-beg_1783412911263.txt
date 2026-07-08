@@ -1,0 +1,146 @@
+We are continuing ATLAS-012 — Milestone D only.
+
+Do not begin ATLAS-013 or redesign any editorial pages yet.
+
+Before writing code, re-read:
+
+docs/ATLAS-012-EVIDENCE-SOURCE-MANAGEMENT-DOMAIN-DESIGN.md
+docs/ATLAS-012A-IMPLEMENTATION-ROADMAP.md
+docs/ATLAS-011-EDITORIAL-WORKFLOW-DOMAIN-DESIGN.md
+
+This milestone completes the editorial verification workflow.
+
+Goal
+
+When I click Mark Verified, Atlas should already know which source I used last time.
+
+The common workflow should be:
+
+Open Hospital Review
+
+↓
+
+Review information
+
+↓
+
+Mark Verified
+
+↓
+
+Done
+
+No unnecessary dropdowns or repeated source selection on every verification.
+
+Requirements
+1. Remember previous source
+
+If the entity already has a source attached:
+
+preselect it automatically
+require no extra interaction
+Mark Verified remains essentially a one-click action
+2. No interruption
+
+The editor should not have to:
+
+reopen the Sources panel
+search for a source
+reselect the same source repeatedly
+
+Only if no source exists should Atlas gently ask me to choose one.
+
+3. Source selector
+
+When selection is needed:
+
+show only active sources
+default to the previously used source if available
+keep the UI compact
+never dominate the verification flow
+4. Verification update
+
+A successful verification should update together:
+
+verified
+lastVerifiedAt
+sourceId
+evidenceNote (optional)
+
+These four fields represent one verification event.
+
+5. Preserve founder-first workflow
+
+The editor should never think about database relationships.
+
+The experience should feel like:
+
+Atlas remembers.
+
+↓
+
+I confirm.
+
+↓
+
+Atlas updates everything.
+6. Preserve Zero Navigation
+
+Do not introduce:
+
+new admin pages
+modal workflows
+separate source management screens
+
+Everything remains inside the Hospital Review Page.
+
+7. Progressive Intelligence
+
+Keep the architecture compatible with future AI.
+
+Today's flow:
+
+Human
+
+↓
+
+Chooses source
+
+↓
+
+Verifies
+
+Future flow:
+
+AI suggests
+
+↓
+
+Human reviews
+
+↓
+
+Human verifies
+
+↓
+
+Atlas records source
+
+Do not implement AI.
+
+Only ensure nothing in this milestone prevents that future.
+
+Before finishing
+
+Verify:
+
+Hospital with previous source → Mark Verified is effectively one click.
+Hospital without source → compact selector appears.
+Existing source is remembered.
+Source panel still works.
+Citation display still works.
+Today's Work is unaffected.
+Typecheck passes.
+No routing regressions.
+
+Finally, explain how the completed workflow now feels from the perspective of a solo founder maintaining hundreds or thousands of hospitals.

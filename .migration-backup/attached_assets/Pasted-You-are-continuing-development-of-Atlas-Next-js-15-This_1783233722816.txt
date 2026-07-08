@@ -1,0 +1,176 @@
+You are continuing development of Atlas (Next.js 15).
+
+This task begins Capability-001: Hospital Management.
+
+This is the first backend capability for Atlas.
+
+The objective is to establish the complete foundation for managing hospitals.
+
+IMPORTANT:
+
+Do not implement AI.
+
+Do not implement authentication.
+
+Do not implement permissions.
+
+Do not implement doctors.
+
+Do not implement departments.
+
+Do not implement OPD schedules.
+
+Focus only on Hospital Management.
+
+---
+
+## Phase 1 — Backend Foundation
+
+Integrate:
+
+* Drizzle ORM
+* PostgreSQL
+* Zod
+
+Create a clean backend folder structure suitable for long-term growth.
+
+Examples:
+
+* db/
+* repositories/
+* validators/
+* server/
+* shared/
+
+Do not over-engineer.
+
+---
+
+## Phase 2 — Hospital Entity
+
+Create the first production-ready Hospital entity.
+
+Fields should represent relatively stable information only.
+
+Examples:
+
+* id
+* slug
+* name
+* hospitalType
+* city
+* state
+* country
+* address
+* phone
+* website
+* emergencyAvailable
+* verified
+* lastVerifiedAt
+* createdAt
+* updatedAt
+
+Do NOT add OPD timings, departments, doctors, or frequently changing operational data yet.
+
+Those will become separate entities later.
+
+---
+
+## Phase 3 — Validation
+
+Create reusable Zod validation schemas for:
+
+* Create Hospital
+* Update Hospital
+
+---
+
+## Phase 4 — Repository Layer
+
+Implement a HospitalRepository.
+
+Include methods such as:
+
+* create
+* update
+* delete
+* findById
+* findBySlug
+* list
+
+No business logic.
+
+No search engine.
+
+No caching.
+
+---
+
+## Phase 5 — API
+
+Create REST endpoints for Hospital CRUD.
+
+No authentication yet.
+
+No rate limiting yet.
+
+Return JSON only.
+
+---
+
+## Phase 6 — Admin UI
+
+Create a minimal internal page:
+
+/admin/hospitals
+
+Requirements:
+
+* Hospital list
+* Add Hospital button
+* Create Hospital form
+
+Simple layout.
+
+No styling polish required.
+
+Focus on functionality.
+
+---
+
+## Technical Requirements
+
+* Strict TypeScript.
+* Drizzle migrations.
+* Repositories isolated from routes.
+* Validation before persistence.
+* Reusable types.
+* Clear TODOs where future capabilities will integrate.
+
+---
+
+## Constraints
+
+Do NOT implement:
+
+* Authentication
+* Authorization
+* AI
+* Search
+* OPD
+* Departments
+* Doctors
+* File uploads
+* Images
+
+---
+
+## Deliverables
+
+1. Backend foundation.
+2. Hospital entity.
+3. CRUD API.
+4. Admin Hospital management page.
+5. Summary of future integration points.
+
+Stop after Capability-001.

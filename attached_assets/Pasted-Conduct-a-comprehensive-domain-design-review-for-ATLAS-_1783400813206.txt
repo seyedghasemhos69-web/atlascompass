@@ -1,0 +1,242 @@
+Conduct a comprehensive domain design review for ATLAS-012 — Evidence & Source Management.
+
+This is a design exercise only.
+
+Do NOT implement anything.
+
+Do NOT create database tables.
+
+Do NOT write migrations.
+
+Do NOT design API endpoints.
+
+Do NOT write frontend code.
+
+This capability should become the long-term memory of Atlas.
+
+-------------------------------------------------------
+FIRST UNDERSTAND THE PROJECT
+-------------------------------------------------------
+
+Review:
+
+- docs/PROJECT_CONTEXT.md
+- docs/ARCHITECTURE.md
+- docs/ENGINEERING_PRINCIPLES.md
+- docs/EDITORIAL_GUIDE.md
+- docs/ROADMAP.md
+- docs/ATLAS-011-EDITORIAL-WORKFLOW-DOMAIN-DESIGN.md
+
+Also review the implementation of ATLAS-001 through ATLAS-011.
+
+-------------------------------------------------------
+GOAL
+-------------------------------------------------------
+
+Atlas already knows:
+
+• what information exists
+• when it was verified
+
+Atlas does NOT yet know:
+
+• why it trusts that information
+• where it came from
+• which source should be checked next time
+
+Design the Evidence & Source Management domain that solves this.
+
+-------------------------------------------------------
+IMPORTANT PRINCIPLES
+-------------------------------------------------------
+
+Atlas is maintained by one founder.
+
+Everything must reduce editorial workload.
+
+Avoid enterprise complexity.
+
+Avoid document-management systems.
+
+Avoid building a knowledge graph.
+
+Keep the MVP extremely small.
+
+The design should scale from 10 hospitals to 10,000 hospitals.
+
+-------------------------------------------------------
+QUESTIONS TO ANSWER
+-------------------------------------------------------
+
+1.
+
+What problem is this capability solving?
+
+Explain why Editorial Workflow alone is insufficient.
+
+-------------------------------------------------------
+
+2.
+
+Define the difference between:
+
+Source
+
+Evidence
+
+Verification
+
+Review
+
+These terms must not overlap.
+
+-------------------------------------------------------
+
+3.
+
+Should Evidence belong to:
+
+- Hospital
+- Doctor
+- Department
+- Facility
+- Guide
+- Medical Knowledge
+- OPD Schedule
+- Registration Guidance
+
+or should it attach somewhere else?
+
+Recommend the simplest architecture.
+
+-------------------------------------------------------
+
+4.
+
+What evidence types should exist?
+
+Examples:
+
+- Official Website
+- Government Portal
+- Official PDF
+- Phone Verification
+- Email Confirmation
+- Personal Visit
+- Editorial Observation
+
+Recommend the MVP set.
+
+-------------------------------------------------------
+
+5.
+
+How much information should Atlas remember?
+
+Avoid overengineering.
+
+Recommend only what the founder will realistically use months later.
+
+-------------------------------------------------------
+
+6.
+
+Design the editorial workflow.
+
+Imagine reviewing AIIMS Delhi.
+
+How should evidence appear?
+
+How should it be updated?
+
+How should it help future reviews?
+
+-------------------------------------------------------
+
+7.
+
+Design the founder experience.
+
+The editor should never feel like they are maintaining documentation.
+
+Evidence should feel lightweight.
+
+How can this be achieved?
+
+-------------------------------------------------------
+
+8.
+
+How should this integrate with:
+
+- Today's Work
+- Hospital Review
+- Mark Verified
+
+without slowing them down?
+
+-------------------------------------------------------
+
+9.
+
+Future AI.
+
+How does Evidence enable:
+
+- change detection
+- PDF comparison
+- website monitoring
+- AI suggestions
+
+without AI becoming the source of truth?
+
+-------------------------------------------------------
+
+10.
+
+MVP vs Later vs Much Later.
+
+Keep MVP intentionally tiny.
+
+Push everything unnecessary into Later.
+
+-------------------------------------------------------
+
+11.
+
+Critique your own proposal.
+
+Where could it become too complicated?
+
+How would you simplify it again?
+
+-------------------------------------------------------
+
+12.
+
+Founder-first review.
+
+Assume Atlas eventually contains:
+
+- 10,000 hospitals
+- 100,000 doctors
+
+Would this design still feel usable for one editor?
+
+If not, simplify it further.
+
+-------------------------------------------------------
+OUTPUT
+-------------------------------------------------------
+
+Produce a design document only.
+
+Do not write schema.
+
+Do not design tables.
+
+Do not design APIs.
+
+Do not write implementation details.
+
+The objective is to create the simplest possible Evidence & Source Management system that helps Atlas remember why information is trusted while keeping the founder's daily workflow fast.

@@ -1,0 +1,333 @@
+# ATLAS-009 — OPD Schedule Domain Design Review
+
+## Objective
+
+This is a domain design review.
+
+Do NOT implement any code.
+
+Do NOT create database tables.
+
+Do NOT modify schemas.
+
+Do NOT create API endpoints.
+
+Do NOT modify existing Atlas capabilities.
+
+This task is purely to review and design the OPD Schedule domain.
+
+The goal is to ensure the OPD model is flexible enough for real hospitals while remaining simple enough for the MVP.
+
+---
+
+# Context
+
+Atlas currently contains these completed capabilities:
+
+* Hospital
+* Guide
+* Department
+* Facility
+* Medical Knowledge
+* Doctor
+* Doctor Affiliation
+
+Doctor architecture has already been approved.
+
+Doctors are standalone entities connected to hospitals through Doctor Affiliation.
+
+Future capabilities will include:
+
+* Registration Guidance
+* Appointment Navigation
+* AI Editorial Assistant
+
+The OPD model must fit naturally into this architecture.
+
+---
+
+# Observations
+
+Different hospitals publish OPD information differently.
+
+Examples:
+
+### Type A
+
+Department schedule only
+
+Cardiology OPD
+
+Monday–Friday
+
+9 AM–1 PM
+
+---
+
+### Type B
+
+Doctor-wise schedule
+
+Cardiology
+
+Dr. Sharma
+
+Monday
+
+9 AM–1 PM
+
+---
+
+### Type C
+
+Weekly PDF roster
+
+Doctors rotate every week.
+
+---
+
+### Type D
+
+Temporary notices
+
+Doctor unavailable
+
+Holiday OPD
+
+Special OPD
+
+Emergency-only OPD
+
+---
+
+The MVP should support Type A and Type B.
+
+Type C and Type D should remain possible in future without requiring major schema redesign.
+
+---
+
+# Initial Proposal
+
+Current proposal is:
+
+Hospital
+
+↓
+
+Department
+
+↓
+
+Doctor Affiliation (optional)
+
+↓
+
+OPD Schedule
+
+↓
+
+Schedule Slot(s)
+
+Where:
+
+OPD Schedule stores:
+
+* Hospital
+* Department
+* Optional Doctor Affiliation
+* Registration Required
+* Online Registration Available
+* Notes
+* Status
+* Verification
+* Metadata
+
+Schedule Slot stores:
+
+* Day of Week
+* Start Time
+* End Time
+
+This avoids repeating the same OPD information seven times.
+
+---
+
+# Questions
+
+## 1.
+
+Is this the correct domain model?
+
+If not,
+
+recommend a better one.
+
+---
+
+## 2.
+
+Should OPD belong to:
+
+Doctor
+
+Doctor Affiliation
+
+Department
+
+Hospital
+
+or another entity?
+
+Explain why.
+
+---
+
+## 3.
+
+Should Schedule Slots be a separate table?
+
+Or should day/time remain directly inside OPD?
+
+Discuss trade-offs.
+
+---
+
+## 4.
+
+Can this model support:
+
+Department-only schedules
+
+Doctor schedules
+
+Multiple shifts
+
+Future weekly rosters
+
+Without requiring major migrations?
+
+---
+
+## 5.
+
+How should future Registration capability integrate?
+
+Should Registration attach to:
+
+Hospital
+
+Department
+
+OPD
+
+or another entity?
+
+---
+
+## 6.
+
+How should future Appointment capability integrate?
+
+Without implementing it,
+
+recommend the correct relationship.
+
+---
+
+## 7.
+
+How should Search use OPD?
+
+Should users be able to search:
+
+Hospital
+
+Department
+
+Doctor
+
+Day
+
+Specialty
+
+Recommend searchable fields.
+
+---
+
+## 8.
+
+What belongs in the OPD entity?
+
+Examples:
+
+Registration Required
+
+Online Registration
+
+Notes
+
+Verification
+
+Should anything else belong there?
+
+---
+
+## 9.
+
+What should explicitly remain out of scope for MVP?
+
+Examples:
+
+Holiday overrides
+
+Doctor leave
+
+Weekly rotation
+
+Calendar recurrence
+
+Appointment slots
+
+Patient queue
+
+Token numbers
+
+Live availability
+
+Explain why.
+
+---
+
+# Constraints
+
+Do NOT implement.
+
+Do NOT modify code.
+
+Do NOT create migrations.
+
+Do NOT generate schemas.
+
+Do NOT create routes.
+
+Focus only on reviewing the domain model.
+
+Challenge assumptions if necessary.
+
+Recommend the simplest architecture that supports future Atlas growth.
+
+---
+
+# Deliverable
+
+Produce a concise engineering design document containing:
+
+1. Recommended domain model.
+2. Entity relationships.
+3. Table recommendations.
+4. Future compatibility.
+5. Trade-offs.
+6. Risks.
+7. Final recommendation.
+
+If multiple valid approaches exist, recommend one and explain why it is the best long-term choice for Atlas.

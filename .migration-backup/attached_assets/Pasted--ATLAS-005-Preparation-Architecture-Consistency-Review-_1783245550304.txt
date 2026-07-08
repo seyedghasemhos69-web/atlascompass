@@ -1,0 +1,196 @@
+# ATLAS-005 Preparation — Architecture Consistency Review + Service Management Design
+
+You are continuing development of Project Atlas.
+
+Before implementing ATLAS-005, perform a lightweight architecture review while preparing the next capability.
+
+## Objective
+
+Review the existing implementation of:
+
+* Hospital Management (ATLAS-001/002)
+* Guide Management (ATLAS-003)
+* Department Management (ATLAS-004)
+
+The purpose is **not** to refactor the project.
+
+The purpose is to identify reusable patterns so ATLAS-005 follows the same architecture.
+
+---
+
+# Part 1 — Architecture Consistency Review
+
+Review the existing codebase and confirm the following:
+
+### Entity Layer
+
+Verify that Hospitals, Guides and Departments follow consistent conventions for:
+
+* Schema
+* Slug generation
+* Status handling
+* Verification fields
+* SEO fields
+* Timestamp fields
+
+Do not modify existing database schemas unless a critical issue is found.
+
+---
+
+### Repository Layer
+
+Review:
+
+* Repository naming
+* CRUD methods
+* Published methods
+* Association methods
+
+Confirm they follow the same pattern.
+
+---
+
+### Validation Layer
+
+Confirm validation follows one consistent convention across all entities.
+
+---
+
+### API Layer
+
+Review:
+
+* Route naming
+* REST conventions
+* Response consistency
+* Error handling
+
+Do not rewrite working endpoints.
+
+---
+
+### Admin
+
+Review:
+
+* CRUD pages
+* Forms
+* Association UI
+* Publish/Draft workflow
+
+Confirm a reusable pattern exists.
+
+---
+
+### Public Pages
+
+Review:
+
+* Dynamic routes
+* Metadata generation
+* Error boundaries
+* Not Found handling
+
+Confirm consistency.
+
+---
+
+### Search
+
+Confirm every entity plugs into search using the same pattern.
+
+---
+
+### SEO
+
+Review:
+
+* generateMetadata()
+* SEO title
+* SEO description
+* Canonical route structure
+
+Identify reusable patterns.
+
+---
+
+### Deliverable
+
+Produce a concise Architecture Review containing:
+
+* Reusable patterns to continue using
+* Minor inconsistencies (if any)
+* Recommendations for future capabilities
+
+Do NOT perform refactoring.
+
+Do NOT spend time polishing existing code.
+
+---
+
+# Part 2 — ATLAS-005 Design
+
+After the review, design the next capability.
+
+The entity name should be:
+
+## Service
+
+NOT Facility.
+
+Reason:
+
+Patients search for services such as:
+
+* Emergency
+* Blood Bank
+* Pharmacy
+* Laboratory
+* MRI
+* CT Scan
+* Dialysis
+* Ultrasound
+* Ambulance
+* ICU
+
+These are reusable healthcare services.
+
+Hospitals should reference Services through a many-to-many relationship.
+
+Do not implement code yet.
+
+Instead produce a concise engineering design covering:
+
+* Database entities
+* Relationships
+* API endpoints
+* Repository methods
+* Admin requirements
+* Public pages
+* Search integration
+* Homepage integration
+* SEO approach
+
+The design should follow the exact architecture established by Hospitals, Guides and Departments.
+
+---
+
+# Constraints
+
+* Do NOT refactor existing capabilities.
+* Do NOT modify working code.
+* Do NOT install new packages.
+* Do NOT implement ATLAS-005 yet.
+* Focus on identifying reusable patterns and preparing the implementation.
+
+---
+
+# Final Output
+
+Provide only:
+
+1. Architecture Review Summary
+2. ATLAS-005 Service Management Design
+3. Any critical issues that should be fixed before implementation (if any)
+
+If no critical issues exist, explicitly recommend proceeding directly to ATLAS-005 implementation.

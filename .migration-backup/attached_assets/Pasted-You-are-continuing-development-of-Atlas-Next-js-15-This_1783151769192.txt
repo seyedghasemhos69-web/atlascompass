@@ -1,0 +1,220 @@
+You are continuing development of Atlas (Next.js 15).
+
+This task is FEATURE-002: Universal Healthcare Search Experience.
+
+Objective:
+
+Build the complete search experience for Atlas.
+
+This is a UI and architecture task only.
+
+Do NOT implement real search functionality, APIs, databases, authentication, AI, or business logic.
+
+The goal is to establish the search experience that future backend services will connect to.
+
+---
+
+## 1. Homepage Search
+
+Use the existing homepage search bar.
+
+When the user submits a search:
+
+Navigate to:
+
+/search?q=<query>
+
+Preserve the query in the URL.
+
+---
+
+## 2. Search Results Page
+
+Create a professional search results page.
+
+Display:
+
+Heading:
+
+Search Results
+
+Subheading:
+
+Showing results for:
+
+"<user query>"
+
+Display the search bar again at the top.
+
+Pre-fill it with the current query.
+
+Submitting another search should simply update the URL.
+
+---
+
+## 3. Search Experience
+
+Atlas is not only a hospital search.
+
+Design the page so that future search can return multiple healthcare resource types.
+
+Create clearly separated placeholder sections.
+
+### Hospitals
+
+Example placeholder cards:
+
+* AIIMS Delhi
+* Apollo Hospitals Delhi
+* SMS Hospital Jaipur
+
+Each card should eventually support:
+
+* Hospital Name
+* City
+* Hospital Type
+* Quick Actions:
+
+  * View Hospital
+  * OPD Information
+  * Departments
+
+---
+
+### OPD Information
+
+Example placeholders:
+
+* AIIMS Delhi OPD Timings
+* Cardiology OPD Schedule
+* New Patient Registration Guide
+
+Future fields may include:
+
+* OPD Timing
+* Registration Timing
+* Appointment Method
+
+---
+
+### Departments
+
+Example placeholders:
+
+* Cardiology
+* Orthopedics
+* Neurology
+
+Future cards may include:
+
+* Department Name
+* Related Hospital
+* OPD Schedule
+
+---
+
+### Doctor Directory
+
+Create a placeholder section.
+
+Do NOT use fake doctor names.
+
+Instead use generic placeholders such as:
+
+Doctor Profile Placeholder
+
+Future information may include:
+
+* Doctor Name
+* Department
+* Specialization
+* OPD Days
+* OPD Timing
+
+Add a TODO comment noting that doctor information should only be displayed when sourced from verified hospital data.
+
+---
+
+### Healthcare Guides
+
+Placeholder cards:
+
+* How OPD Registration Works
+* Understanding Blood Test Reports
+* Preparing for Your Hospital Visit
+
+---
+
+## 4. Empty Search State
+
+If no query exists:
+
+Display a helpful page encouraging users to search for:
+
+* Hospitals
+* OPD
+* Departments
+* Medical Reports
+* Insurance
+* Doctors
+
+---
+
+## 5. Reusable Components
+
+Create reusable components such as:
+
+* SearchResultSection
+* SearchResultCard
+* SearchCategoryHeader
+* EmptySearchState
+
+Design them so future resource types can be added without redesign.
+
+---
+
+## 6. UX Requirements
+
+The page should immediately communicate that Atlas searches across many healthcare resources—not only hospitals.
+
+The layout should be clean, modern and easy to scan.
+
+---
+
+## 7. Accessibility
+
+* Semantic HTML
+* Keyboard-friendly search
+* Proper headings
+* Accessible labels
+
+---
+
+## 8. Technical Constraints
+
+* Server Components by default
+* Client Components only where necessary
+* No APIs
+* No database
+* No authentication
+* No AI
+* No fake healthcare data
+* No unnecessary packages
+
+---
+
+## Deliverables
+
+1. Homepage → Search Results flow.
+2. Professional multi-category search results page.
+3. Reusable search result components.
+4. Placeholder sections for:
+
+   * Hospitals
+   * OPD Information
+   * Departments
+   * Doctor Directory
+   * Healthcare Guides
+5. Summary explaining how future backend search will plug into this UI.
+
+Stop after FEATURE-002.

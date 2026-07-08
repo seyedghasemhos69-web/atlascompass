@@ -1,0 +1,3233 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: hospitals
+    description: Hospital management operations
+  - name: guides
+    description: Guide management operations
+  - name: departments
+    description: Department management operations
+  - name: facilities
+    description: Facility management operations
+  - name: medical-knowledge
+    description: Medical Knowledge management operations
+  - name: doctors
+    description: Doctor management operations
+  - name: opd-schedules
+    description: OPD Schedule management operations
+  - name: registration-guidance
+    description: Registration Guidance management operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /hospitals:
+    get:
+      operationId: listHospitals
+      tags: [hospitals]
+      summary: List hospitals
+      responses:
+        "200":
+          description: List of hospitals
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Hospital"
+    post:
+      operationId: createHospital
+      tags: [hospitals]
+      summary: Create a hospital
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HospitalInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Hospital"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /hospitals/slug/{slug}:
+    get:
+      operationId: getHospitalBySlug
+      tags: [hospitals]
+      summary: Get a hospital by slug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Hospital found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Hospital"
+        "404":
+          description: Hospital not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /hospitals/{id}:
+    get:
+      operationId: getHospital
+      tags: [hospitals]
+      summary: Get a hospital by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Hospital found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Hospital"
+        "404":
+          description: Hospital not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateHospital
+      tags: [hospitals]
+      summary: Update a hospital
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HospitalUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Hospital"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Hospital not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteHospital
+      tags: [hospitals]
+      summary: Delete a hospital
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Hospital not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /hospitals/{id}/guides/published:
+    get:
+      operationId: listPublishedGuidesForHospital
+      tags: [hospitals, guides]
+      summary: List published guides associated with a hospital
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Published guides for this hospital
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Guide"
+  /guides:
+    get:
+      operationId: listGuides
+      tags: [guides]
+      summary: List all guides
+      responses:
+        "200":
+          description: List of guides
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Guide"
+    post:
+      operationId: createGuide
+      tags: [guides]
+      summary: Create a guide
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GuideInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Guide"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /guides/published:
+    get:
+      operationId: listPublishedGuides
+      tags: [guides]
+      summary: List published guides
+      responses:
+        "200":
+          description: Published guides
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Guide"
+  /guides/slug/{slug}:
+    get:
+      operationId: getGuideBySlug
+      tags: [guides]
+      summary: Get a guide by slug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Guide found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Guide"
+        "404":
+          description: Guide not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /guides/{id}:
+    get:
+      operationId: getGuide
+      tags: [guides]
+      summary: Get a guide by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Guide found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Guide"
+        "404":
+          description: Guide not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateGuide
+      tags: [guides]
+      summary: Update a guide
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GuideUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Guide"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Guide not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteGuide
+      tags: [guides]
+      summary: Delete a guide
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Guide not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /guides/{id}/hospitals:
+    get:
+      operationId: listHospitalsForGuide
+      tags: [guides, hospitals]
+      summary: List hospitals associated with a guide
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Hospitals associated with this guide
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Hospital"
+        "404":
+          description: Guide not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      operationId: setHospitalsForGuide
+      tags: [guides, hospitals]
+      summary: Replace the set of hospitals a guide is associated with
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GuideHospitalIds"
+      responses:
+        "200":
+          description: Updated hospital associations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Hospital"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Guide not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /hospitals/{id}/departments:
+    get:
+      operationId: listDepartmentsForHospital
+      tags: [hospitals, departments]
+      summary: List published departments associated with a hospital
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Published departments for this hospital
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Department"
+  /departments:
+    get:
+      operationId: listDepartments
+      tags: [departments]
+      summary: List all departments
+      responses:
+        "200":
+          description: List of departments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Department"
+    post:
+      operationId: createDepartment
+      tags: [departments]
+      summary: Create a department
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DepartmentInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Department"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /departments/published:
+    get:
+      operationId: listPublishedDepartments
+      tags: [departments]
+      summary: List published departments
+      responses:
+        "200":
+          description: Published departments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Department"
+  /departments/slug/{slug}:
+    get:
+      operationId: getDepartmentBySlug
+      tags: [departments]
+      summary: Get a department by slug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Department found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Department"
+        "404":
+          description: Department not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /departments/{id}:
+    get:
+      operationId: getDepartment
+      tags: [departments]
+      summary: Get a department by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Department found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Department"
+        "404":
+          description: Department not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateDepartment
+      tags: [departments]
+      summary: Update a department
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DepartmentUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Department"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Department not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteDepartment
+      tags: [departments]
+      summary: Delete a department
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Department not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /departments/{id}/hospitals:
+    get:
+      operationId: listHospitalsForDepartment
+      tags: [departments, hospitals]
+      summary: List hospitals associated with a department
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Hospitals associated with this department
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Hospital"
+        "404":
+          description: Department not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      operationId: setHospitalsForDepartment
+      tags: [departments, hospitals]
+      summary: Replace the set of hospitals a department is associated with
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DepartmentHospitalIds"
+      responses:
+        "200":
+          description: Updated hospital associations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Hospital"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Department not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /hospitals/{id}/facilities:
+    get:
+      operationId: listFacilitiesForHospital
+      tags: [hospitals, facilities]
+      summary: List published facilities associated with a hospital
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Published facilities for this hospital
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Facility"
+  /facilities:
+    get:
+      operationId: listFacilities
+      tags: [facilities]
+      summary: List all facilities
+      responses:
+        "200":
+          description: List of facilities
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Facility"
+    post:
+      operationId: createFacility
+      tags: [facilities]
+      summary: Create a facility
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FacilityInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Facility"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /facilities/published:
+    get:
+      operationId: listPublishedFacilities
+      tags: [facilities]
+      summary: List published facilities
+      responses:
+        "200":
+          description: Published facilities
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Facility"
+  /facilities/slug/{slug}:
+    get:
+      operationId: getFacilityBySlug
+      tags: [facilities]
+      summary: Get a facility by slug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Facility found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Facility"
+        "404":
+          description: Facility not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /facilities/{id}:
+    get:
+      operationId: getFacility
+      tags: [facilities]
+      summary: Get a facility by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Facility found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Facility"
+        "404":
+          description: Facility not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateFacility
+      tags: [facilities]
+      summary: Update a facility
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FacilityUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Facility"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Facility not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteFacility
+      tags: [facilities]
+      summary: Delete a facility
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Facility not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /facilities/{id}/hospitals:
+    get:
+      operationId: listHospitalsForFacility
+      tags: [facilities, hospitals]
+      summary: List hospitals associated with a facility
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Hospitals associated with this facility
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Hospital"
+        "404":
+          description: Facility not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      operationId: setHospitalsForFacility
+      tags: [facilities, hospitals]
+      summary: Replace the set of hospitals a facility is associated with
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FacilityHospitalIds"
+      responses:
+        "200":
+          description: Updated hospital associations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Hospital"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Facility not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /medical-knowledge:
+    get:
+      operationId: listMedicalKnowledge
+      tags: [medical-knowledge]
+      summary: List all medical knowledge entries
+      responses:
+        "200":
+          description: List of medical knowledge entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MedicalKnowledge"
+    post:
+      operationId: createMedicalKnowledge
+      tags: [medical-knowledge]
+      summary: Create a medical knowledge entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MedicalKnowledgeInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MedicalKnowledge"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /medical-knowledge/published:
+    get:
+      operationId: listPublishedMedicalKnowledge
+      tags: [medical-knowledge]
+      summary: List published medical knowledge entries
+      responses:
+        "200":
+          description: Published medical knowledge entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MedicalKnowledge"
+  /medical-knowledge/slug/{slug}:
+    get:
+      operationId: getMedicalKnowledgeBySlug
+      tags: [medical-knowledge]
+      summary: Get a medical knowledge entry by slug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Medical knowledge entry found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MedicalKnowledge"
+        "404":
+          description: Medical knowledge entry not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /medical-knowledge/{id}:
+    get:
+      operationId: getMedicalKnowledgeById
+      tags: [medical-knowledge]
+      summary: Get a medical knowledge entry by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Medical knowledge entry found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MedicalKnowledge"
+        "404":
+          description: Medical knowledge entry not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateMedicalKnowledge
+      tags: [medical-knowledge]
+      summary: Update a medical knowledge entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MedicalKnowledgeUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MedicalKnowledge"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Medical knowledge entry not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteMedicalKnowledge
+      tags: [medical-knowledge]
+      summary: Delete a medical knowledge entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Medical knowledge entry not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /medical-knowledge/{id}/departments:
+    get:
+      operationId: listDepartmentsForKnowledge
+      tags: [medical-knowledge, departments]
+      summary: List departments associated with a medical knowledge entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Departments associated with this medical knowledge entry
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Department"
+        "404":
+          description: Medical knowledge entry not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      operationId: setDepartmentsForKnowledge
+      tags: [medical-knowledge, departments]
+      summary: Replace the set of departments a medical knowledge entry is associated with
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MedicalKnowledgeDepartmentIds"
+      responses:
+        "200":
+          description: Updated department associations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Department"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Medical knowledge entry not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /medical-knowledge/{id}/guides:
+    get:
+      operationId: listGuidesForKnowledge
+      tags: [medical-knowledge, guides]
+      summary: List guides associated with a medical knowledge entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Guides associated with this medical knowledge entry
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Guide"
+        "404":
+          description: Medical knowledge entry not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      operationId: setGuidesForKnowledge
+      tags: [medical-knowledge, guides]
+      summary: Replace the set of guides a medical knowledge entry is associated with
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MedicalKnowledgeGuideIds"
+      responses:
+        "200":
+          description: Updated guide associations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Guide"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Medical knowledge entry not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /hospitals/{id}/doctors:
+    get:
+      operationId: listDoctorsForHospital
+      tags: [hospitals, doctors]
+      summary: List published doctors affiliated with a hospital
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Published doctors affiliated with this hospital
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AffiliatedDoctor"
+  /departments/{id}/doctors:
+    get:
+      operationId: listDoctorsForDepartment
+      tags: [departments, doctors]
+      summary: List published doctors affiliated with a department
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Published doctors affiliated with this department
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AffiliatedDoctor"
+  /doctors:
+    get:
+      operationId: listDoctors
+      tags: [doctors]
+      summary: List all doctors
+      responses:
+        "200":
+          description: List of doctors
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Doctor"
+    post:
+      operationId: createDoctor
+      tags: [doctors]
+      summary: Create a doctor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DoctorInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Doctor"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /doctors/published:
+    get:
+      operationId: listPublishedDoctors
+      tags: [doctors]
+      summary: List published doctors
+      responses:
+        "200":
+          description: Published doctors
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Doctor"
+  /doctors/slug/{slug}:
+    get:
+      operationId: getDoctorBySlug
+      tags: [doctors]
+      summary: Get a doctor by slug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Doctor found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Doctor"
+        "404":
+          description: Doctor not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /doctors/{id}:
+    get:
+      operationId: getDoctor
+      tags: [doctors]
+      summary: Get a doctor by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Doctor found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Doctor"
+        "404":
+          description: Doctor not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateDoctor
+      tags: [doctors]
+      summary: Update a doctor
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DoctorUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Doctor"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Doctor not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteDoctor
+      tags: [doctors]
+      summary: Delete a doctor
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Doctor not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /doctor-affiliations:
+    get:
+      operationId: listDoctorAffiliations
+      tags: [doctors]
+      summary: List all doctor affiliations, enriched with doctor/hospital/department names
+      responses:
+        "200":
+          description: All doctor affiliations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DoctorAffiliationWithDoctor"
+  /doctors/{id}/affiliations:
+    get:
+      operationId: listAffiliationsForDoctor
+      tags: [doctors]
+      summary: List a doctor's hospital/department affiliations
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Affiliations for this doctor
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DoctorAffiliation"
+        "404":
+          description: Doctor not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      operationId: setAffiliationsForDoctor
+      tags: [doctors]
+      summary: Replace the full set of a doctor's hospital/department affiliations
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SetDoctorAffiliationsBody"
+      responses:
+        "200":
+          description: Updated affiliations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DoctorAffiliation"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Doctor not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /hospitals/{id}/opd-schedules:
+    get:
+      operationId: listOpdSchedulesForHospital
+      tags: [hospitals, opd-schedules]
+      summary: List published OPD schedules for a hospital
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Published OPD schedules at this hospital
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/OpdSchedule"
+  /departments/{id}/opd-schedules:
+    get:
+      operationId: listOpdSchedulesForDepartment
+      tags: [departments, opd-schedules]
+      summary: List published OPD schedules for a department
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Published OPD schedules for this department
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/OpdSchedule"
+  /doctor-affiliations/{id}/opd-schedules:
+    get:
+      operationId: listOpdSchedulesForDoctorAffiliation
+      tags: [doctors, opd-schedules]
+      summary: List published OPD schedules for a specific doctor affiliation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Published OPD schedules for this doctor affiliation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/OpdSchedule"
+  /opd-schedules:
+    get:
+      operationId: listOpdSchedules
+      tags: [opd-schedules]
+      summary: List all OPD schedules
+      responses:
+        "200":
+          description: List of OPD schedules
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/OpdSchedule"
+    post:
+      operationId: createOpdSchedule
+      tags: [opd-schedules]
+      summary: Create an OPD schedule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OpdScheduleInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OpdSchedule"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /opd-schedules/published:
+    get:
+      operationId: listPublishedOpdSchedules
+      tags: [opd-schedules]
+      summary: List published OPD schedules
+      responses:
+        "200":
+          description: Published OPD schedules
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/OpdSchedule"
+  /opd-schedules/slug/{slug}:
+    get:
+      operationId: getOpdScheduleBySlug
+      tags: [opd-schedules]
+      summary: Get an OPD schedule by slug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OPD schedule found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OpdSchedule"
+        "404":
+          description: OPD schedule not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /opd-schedules/{id}:
+    get:
+      operationId: getOpdSchedule
+      tags: [opd-schedules]
+      summary: Get an OPD schedule by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OPD schedule found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OpdSchedule"
+        "404":
+          description: OPD schedule not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateOpdSchedule
+      tags: [opd-schedules]
+      summary: Update an OPD schedule
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OpdScheduleUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OpdSchedule"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: OPD schedule not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteOpdSchedule
+      tags: [opd-schedules]
+      summary: Delete an OPD schedule
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: OPD schedule not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /opd-schedules/{id}/slots:
+    get:
+      operationId: listSlotsForOpdSchedule
+      tags: [opd-schedules]
+      summary: List an OPD schedule's day/time slots
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Slots for this OPD schedule
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/OpdScheduleSlot"
+        "404":
+          description: OPD schedule not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      operationId: setSlotsForOpdSchedule
+      tags: [opd-schedules]
+      summary: Replace the full set of day/time slots for an OPD schedule
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SetOpdScheduleSlotsBody"
+      responses:
+        "200":
+          description: Updated slots
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/OpdScheduleSlot"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: OPD schedule not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /registration-guidance:
+    get:
+      operationId: listRegistrationGuidance
+      tags: [registration-guidance]
+      summary: List all Registration Guidance rows
+      responses:
+        "200":
+          description: List of Registration Guidance rows
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RegistrationGuidance"
+    post:
+      operationId: createRegistrationGuidance
+      tags: [registration-guidance]
+      summary: Create a Registration Guidance row
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegistrationGuidanceInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RegistrationGuidance"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /registration-guidance/hospital/{hospitalId}:
+    get:
+      operationId: getRegistrationGuidanceForHospital
+      tags: [hospitals, registration-guidance]
+      summary: Get the Hospital-level Registration Guidance row for a hospital
+      parameters:
+        - name: hospitalId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Registration Guidance found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RegistrationGuidance"
+        "404":
+          description: No Registration Guidance for this hospital
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /registration-guidance/opd-schedule/{opdScheduleId}:
+    get:
+      operationId: getRegistrationGuidanceForOpdSchedule
+      tags: [opd-schedules, registration-guidance]
+      summary: Get the override Registration Guidance row for an OPD schedule
+      parameters:
+        - name: opdScheduleId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Registration Guidance found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RegistrationGuidance"
+        "404":
+          description: No Registration Guidance override for this OPD schedule
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /registration-guidance/{id}:
+    get:
+      operationId: getRegistrationGuidance
+      tags: [registration-guidance]
+      summary: Get a Registration Guidance row by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Registration Guidance found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RegistrationGuidance"
+        "404":
+          description: Registration Guidance not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateRegistrationGuidance
+      tags: [registration-guidance]
+      summary: Update a Registration Guidance row
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegistrationGuidanceUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RegistrationGuidance"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Registration Guidance not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteRegistrationGuidance
+      tags: [registration-guidance]
+      summary: Delete a Registration Guidance row
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Registration Guidance not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    # Hospital Management (Capability-001).
+    #
+    # Stable, relatively-static information only. OPD timings, departments,
+    # and doctors are separate entities introduced by later capabilities —
+    # do not add those fields here.
+    Hospital:
+      type: object
+      required:
+        - id
+        - slug
+        - name
+        - hospitalType
+        - city
+        - state
+        - country
+        - address
+        - emergencyAvailable
+        - verified
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        name:
+          type: string
+        hospitalType:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        country:
+          type: string
+        address:
+          type: string
+        phone:
+          type: ["string", "null"]
+        website:
+          type: ["string", "null"]
+        emergencyAvailable:
+          type: boolean
+        verified:
+          type: boolean
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    HospitalInput:
+      type: object
+      required:
+        - name
+        - hospitalType
+        - city
+        - state
+        - country
+        - address
+      properties:
+        name:
+          type: string
+          minLength: 1
+        hospitalType:
+          type: string
+          minLength: 1
+        city:
+          type: string
+          minLength: 1
+        state:
+          type: string
+          minLength: 1
+        country:
+          type: string
+          minLength: 1
+        address:
+          type: string
+          minLength: 1
+        phone:
+          type: ["string", "null"]
+        website:
+          type: ["string", "null"]
+        emergencyAvailable:
+          type: boolean
+        verified:
+          type: boolean
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+    HospitalUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        hospitalType:
+          type: string
+          minLength: 1
+        city:
+          type: string
+          minLength: 1
+        state:
+          type: string
+          minLength: 1
+        country:
+          type: string
+          minLength: 1
+        address:
+          type: string
+          minLength: 1
+        phone:
+          type: ["string", "null"]
+        website:
+          type: ["string", "null"]
+        emergencyAvailable:
+          type: boolean
+        verified:
+          type: boolean
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+    # Guide Management (Capability-003).
+    #
+    # Reusable healthcare knowledge objects. A Guide carries no
+    # hospital-specific content; the many-to-many relationship to hospitals
+    # is managed separately via /guides/{id}/hospitals so a single guide can
+    # be referenced from many hospital pages without duplication.
+    GuideStatus:
+      type: string
+      enum: [draft, published]
+    Guide:
+      type: object
+      required:
+        - id
+        - slug
+        - title
+        - summary
+        - content
+        - category
+        - status
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        title:
+          type: string
+        summary:
+          type: string
+        content:
+          type: string
+        category:
+          type: string
+        status:
+          $ref: "#/components/schemas/GuideStatus"
+        seoTitle:
+          type: ["string", "null"]
+        seoDescription:
+          type: ["string", "null"]
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    GuideInput:
+      type: object
+      required:
+        - title
+        - summary
+        - content
+        - category
+      properties:
+        title:
+          type: string
+          minLength: 1
+        summary:
+          type: string
+          minLength: 1
+        content:
+          type: string
+          minLength: 1
+        category:
+          type: string
+          minLength: 1
+        status:
+          $ref: "#/components/schemas/GuideStatus"
+        seoTitle:
+          type: ["string", "null"]
+        seoDescription:
+          type: ["string", "null"]
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+    GuideUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+        summary:
+          type: string
+          minLength: 1
+        content:
+          type: string
+          minLength: 1
+        category:
+          type: string
+          minLength: 1
+        status:
+          $ref: "#/components/schemas/GuideStatus"
+        seoTitle:
+          type: ["string", "null"]
+        seoDescription:
+          type: ["string", "null"]
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+    GuideHospitalIds:
+      type: object
+      description: Replaces the full set of hospitals a guide is associated with.
+      required:
+        - hospitalIds
+      properties:
+        hospitalIds:
+          type: array
+          items:
+            type: integer
+    # Department Management (Capability-004).
+    #
+    # Canonical, reusable healthcare specialties. A Department carries no
+    # hospital-specific content; the many-to-many relationship to hospitals
+    # is managed separately via /departments/{id}/hospitals so a single
+    # department can be referenced from many hospital pages without
+    # duplication.
+    DepartmentStatus:
+      type: string
+      enum: [draft, published]
+    Department:
+      type: object
+      required:
+        - id
+        - slug
+        - name
+        - summary
+        - overview
+        - whatItTreats
+        - commonSymptoms
+        - whenToVisit
+        - commonProcedures
+        - status
+        - verified
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        name:
+          type: string
+        summary:
+          type: string
+        overview:
+          type: string
+        whatItTreats:
+          type: string
+        commonSymptoms:
+          type: string
+        whenToVisit:
+          type: string
+        commonProcedures:
+          type: string
+        status:
+          $ref: "#/components/schemas/DepartmentStatus"
+        seoTitle:
+          type: ["string", "null"]
+        seoDescription:
+          type: ["string", "null"]
+        verified:
+          type: boolean
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    DepartmentInput:
+      type: object
+      required:
+        - name
+        - summary
+        - overview
+        - whatItTreats
+        - commonSymptoms
+        - whenToVisit
+        - commonProcedures
+      properties:
+        name:
+          type: string
+          minLength: 1
+        summary:
+          type: string
+          minLength: 1
+        overview:
+          type: string
+          minLength: 1
+        whatItTreats:
+          type: string
+          minLength: 1
+        commonSymptoms:
+          type: string
+          minLength: 1
+        whenToVisit:
+          type: string
+          minLength: 1
+        commonProcedures:
+          type: string
+          minLength: 1
+        status:
+          $ref: "#/components/schemas/DepartmentStatus"
+        seoTitle:
+          type: ["string", "null"]
+        seoDescription:
+          type: ["string", "null"]
+        verified:
+          type: boolean
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+    DepartmentUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        summary:
+          type: string
+          minLength: 1
+        overview:
+          type: string
+          minLength: 1
+        whatItTreats:
+          type: string
+          minLength: 1
+        commonSymptoms:
+          type: string
+          minLength: 1
+        whenToVisit:
+          type: string
+          minLength: 1
+        commonProcedures:
+          type: string
+          minLength: 1
+        status:
+          $ref: "#/components/schemas/DepartmentStatus"
+        seoTitle:
+          type: ["string", "null"]
+        seoDescription:
+          type: ["string", "null"]
+        verified:
+          type: boolean
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+    DepartmentHospitalIds:
+      type: object
+      description: Replaces the full set of hospitals a department is associated with.
+      required:
+        - hospitalIds
+      properties:
+        hospitalIds:
+          type: array
+          items:
+            type: integer
+    # Facility Management (Capability-005).
+    #
+    # Canonical, reusable hospital capabilities (Emergency, Blood Bank,
+    # Pharmacy, Laboratory, ICU, Parking, Cafeteria, Wheelchair
+    # Accessibility, etc.) — NOT diagnostic/therapeutic procedures (MRI, CT
+    # Scan, Ultrasound, Dialysis, Endoscopy), which belong to a future,
+    # separate Procedure/Service entity. A Facility carries no
+    # hospital-specific content; the many-to-many relationship to hospitals
+    # is managed separately via /facilities/{id}/hospitals so a single
+    # facility can be referenced from many hospital pages without
+    # duplication.
+    FacilityStatus:
+      type: string
+      enum: [draft, published]
+    Facility:
+      type: object
+      required:
+        - id
+        - slug
+        - name
+        - category
+        - summary
+        - overview
+        - patientInformation
+        - status
+        - verified
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        name:
+          type: string
+        category:
+          type: string
+        summary:
+          type: string
+        overview:
+          type: string
+        patientInformation:
+          type: string
+        status:
+          $ref: "#/components/schemas/FacilityStatus"
+        seoTitle:
+          type: ["string", "null"]
+        seoDescription:
+          type: ["string", "null"]
+        verified:
+          type: boolean
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    FacilityInput:
+      type: object
+      required:
+        - name
+        - category
+        - summary
+        - overview
+        - patientInformation
+      properties:
+        name:
+          type: string
+          minLength: 1
+        category:
+          type: string
+          minLength: 1
+        summary:
+          type: string
+          minLength: 1
+        overview:
+          type: string
+          minLength: 1
+        patientInformation:
+          type: string
+          minLength: 1
+        status:
+          $ref: "#/components/schemas/FacilityStatus"
+        seoTitle:
+          type: ["string", "null"]
+        seoDescription:
+          type: ["string", "null"]
+        verified:
+          type: boolean
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+    FacilityUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        category:
+          type: string
+          minLength: 1
+        summary:
+          type: string
+          minLength: 1
+        overview:
+          type: string
+          minLength: 1
+        patientInformation:
+          type: string
+          minLength: 1
+        status:
+          $ref: "#/components/schemas/FacilityStatus"
+        seoTitle:
+          type: ["string", "null"]
+        seoDescription:
+          type: ["string", "null"]
+        verified:
+          type: boolean
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+    FacilityHospitalIds:
+      type: object
+      description: Replaces the full set of hospitals a facility is associated with.
+      required:
+        - hospitalIds
+      properties:
+        hospitalIds:
+          type: array
+          items:
+            type: integer
+    # Medical Knowledge (Capability-006).
+    #
+    # EDUCATIONAL INFORMATION ONLY. This entity explains what a medical
+    # test, imaging study, diagnostic procedure, screening, or measurement
+    # is, why it's done, how to prepare, and how it's performed. It
+    # intentionally carries NO patient-specific data, NO report
+    # values/ranges, and NO diagnosis — those must never be added to this
+    # schema. knowledgeType is a controlled enum, not free text. Every
+    # public page rendering this entity must show the educational
+    # disclaimer alongside it. This entity is deliberately NOT related to
+    # Hospital — only to Department and Guide, via separate join
+    # endpoints, mirroring the Facility<->Hospital association pattern.
+    KnowledgeType:
+      type: string
+      enum:
+        - LABORATORY_TEST
+        - IMAGING
+        - DIAGNOSTIC_PROCEDURE
+        - SCREENING
+        - MEASUREMENT
+    MedicalKnowledgeStatus:
+      type: string
+      enum: [draft, published]
+    MedicalKnowledge:
+      type: object
+      required:
+        - id
+        - slug
+        - name
+        - knowledgeType
+        - summary
+        - overview
+        - purpose
+        - preparation
+        - howItIsPerformed
+        - status
+        - verified
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        name:
+          type: string
+        knowledgeType:
+          $ref: "#/components/schemas/KnowledgeType"
+        summary:
+          type: string
+        overview:
+          type: string
+        purpose:
+          type: string
+        preparation:
+          type: string
+        howItIsPerformed:
+          type: string
+        status:
+          $ref: "#/components/schemas/MedicalKnowledgeStatus"
+        seoTitle:
+          type: ["string", "null"]
+        seoDescription:
+          type: ["string", "null"]
+        verified:
+          type: boolean
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    MedicalKnowledgeInput:
+      type: object
+      required:
+        - name
+        - knowledgeType
+        - summary
+        - overview
+        - purpose
+        - preparation
+        - howItIsPerformed
+      properties:
+        name:
+          type: string
+          minLength: 1
+        knowledgeType:
+          $ref: "#/components/schemas/KnowledgeType"
+        summary:
+          type: string
+          minLength: 1
+        overview:
+          type: string
+          minLength: 1
+        purpose:
+          type: string
+          minLength: 1
+        preparation:
+          type: string
+          minLength: 1
+        howItIsPerformed:
+          type: string
+          minLength: 1
+        status:
+          $ref: "#/components/schemas/MedicalKnowledgeStatus"
+        seoTitle:
+          type: ["string", "null"]
+        seoDescription:
+          type: ["string", "null"]
+        verified:
+          type: boolean
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+    MedicalKnowledgeUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        knowledgeType:
+          $ref: "#/components/schemas/KnowledgeType"
+        summary:
+          type: string
+          minLength: 1
+        overview:
+          type: string
+          minLength: 1
+        purpose:
+          type: string
+          minLength: 1
+        preparation:
+          type: string
+          minLength: 1
+        howItIsPerformed:
+          type: string
+          minLength: 1
+        status:
+          $ref: "#/components/schemas/MedicalKnowledgeStatus"
+        seoTitle:
+          type: ["string", "null"]
+        seoDescription:
+          type: ["string", "null"]
+        verified:
+          type: boolean
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+    MedicalKnowledgeDepartmentIds:
+      type: object
+      description: Replaces the full set of departments a medical knowledge entry is associated with.
+      required:
+        - departmentIds
+      properties:
+        departmentIds:
+          type: array
+          items:
+            type: integer
+    MedicalKnowledgeGuideIds:
+      type: object
+      description: Replaces the full set of guides a medical knowledge entry is associated with.
+      required:
+        - guideIds
+      properties:
+        guideIds:
+          type: array
+          items:
+            type: integer
+    # Doctor Management (Capability-008).
+    #
+    # A Doctor is a canonical, standalone entity — NOT owned by a Hospital
+    # and NOT owned by a Department. A doctor's practice context (which
+    # hospital, which department, designation there, primary affiliation)
+    # is modeled separately via the DoctorAffiliation join entity so the
+    # same doctor can be referenced from multiple hospital/department pages
+    # without duplication. Explicitly out of scope: OPD schedules,
+    # appointment booking, ratings/reviews, consultation fees, and contact
+    # details (phone/email).
+    DoctorStatus:
+      type: string
+      enum: [draft, published]
+    Doctor:
+      type: object
+      required:
+        - id
+        - slug
+        - name
+        - qualification
+        - designation
+        - shortBio
+        - languages
+        - experienceYears
+        - status
+        - verified
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        name:
+          type: string
+        qualification:
+          type: string
+        designation:
+          type: string
+        shortBio:
+          type: string
+        languages:
+          type: string
+        experienceYears:
+          type: integer
+        status:
+          $ref: "#/components/schemas/DoctorStatus"
+        seoTitle:
+          type: ["string", "null"]
+        seoDescription:
+          type: ["string", "null"]
+        verified:
+          type: boolean
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    DoctorInput:
+      type: object
+      required:
+        - name
+        - qualification
+        - designation
+        - shortBio
+        - languages
+        - experienceYears
+      properties:
+        name:
+          type: string
+          minLength: 1
+        qualification:
+          type: string
+          minLength: 1
+        designation:
+          type: string
+          minLength: 1
+        shortBio:
+          type: string
+          minLength: 1
+        languages:
+          type: string
+          minLength: 1
+        experienceYears:
+          type: integer
+          minimum: 0
+        status:
+          $ref: "#/components/schemas/DoctorStatus"
+        seoTitle:
+          type: ["string", "null"]
+        seoDescription:
+          type: ["string", "null"]
+        verified:
+          type: boolean
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+    DoctorUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        qualification:
+          type: string
+          minLength: 1
+        designation:
+          type: string
+          minLength: 1
+        shortBio:
+          type: string
+          minLength: 1
+        languages:
+          type: string
+          minLength: 1
+        experienceYears:
+          type: integer
+          minimum: 0
+        status:
+          $ref: "#/components/schemas/DoctorStatus"
+        seoTitle:
+          type: ["string", "null"]
+        seoDescription:
+          type: ["string", "null"]
+        verified:
+          type: boolean
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+    # A single hospital/department affiliation for a doctor, enriched with
+    # display-friendly hospital/department names so admin and public pages
+    # don't need extra round-trips. departmentId/departmentName are null
+    # when a doctor is affiliated with a hospital but not a specific
+    # department.
+    DoctorAffiliation:
+      type: object
+      required:
+        - id
+        - doctorId
+        - hospitalId
+        - hospitalName
+        - hospitalSlug
+        - designation
+        - isPrimary
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: integer
+        doctorId:
+          type: integer
+        hospitalId:
+          type: integer
+        hospitalName:
+          type: string
+        hospitalSlug:
+          type: string
+        departmentId:
+          type: ["integer", "null"]
+        departmentName:
+          type: ["string", "null"]
+        designation:
+          type: string
+        isPrimary:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    DoctorAffiliationInput:
+      type: object
+      required:
+        - hospitalId
+        - designation
+        - isPrimary
+      properties:
+        hospitalId:
+          type: integer
+        departmentId:
+          type: ["integer", "null"]
+        designation:
+          type: string
+          minLength: 1
+        isPrimary:
+          type: boolean
+    # Used by the OPD Schedule admin form to pick a doctorAffiliationId
+    # without a per-doctor round trip — every doctor's affiliations across
+    # the whole system, enriched with the doctor's own name/slug in
+    # addition to the hospital/department names DoctorAffiliation already
+    # carries.
+    DoctorAffiliationWithDoctor:
+      type: object
+      required:
+        - id
+        - doctorId
+        - doctorName
+        - doctorSlug
+        - hospitalId
+        - hospitalName
+        - hospitalSlug
+        - designation
+        - isPrimary
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: integer
+        doctorId:
+          type: integer
+        doctorName:
+          type: string
+        doctorSlug:
+          type: string
+        hospitalId:
+          type: integer
+        hospitalName:
+          type: string
+        hospitalSlug:
+          type: string
+        departmentId:
+          type: ["integer", "null"]
+        departmentName:
+          type: ["string", "null"]
+        designation:
+          type: string
+        isPrimary:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    SetDoctorAffiliationsBody:
+      type: object
+      description: Replaces the full set of a doctor's hospital/department affiliations.
+      required:
+        - affiliations
+      properties:
+        affiliations:
+          type: array
+          items:
+            $ref: "#/components/schemas/DoctorAffiliationInput"
+    # Doctor entry enriched with the affiliation context relevant to the
+    # hospital/department page it is being listed on (that affiliation's
+    # designation, and the hospital/department involved) — used by
+    # /hospitals/{id}/doctors and /departments/{id}/doctors so those pages
+    # can render a doctor card without a second lookup.
+    AffiliatedDoctor:
+      type: object
+      required:
+        - id
+        - slug
+        - name
+        - qualification
+        - shortBio
+        - languages
+        - experienceYears
+        - verified
+        - affiliationDesignation
+        - isPrimary
+        - hospitalId
+        - hospitalName
+        - hospitalSlug
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        name:
+          type: string
+        qualification:
+          type: string
+        shortBio:
+          type: string
+        languages:
+          type: string
+        experienceYears:
+          type: integer
+        verified:
+          type: boolean
+        affiliationDesignation:
+          type: string
+        isPrimary:
+          type: boolean
+        hospitalId:
+          type: integer
+        hospitalName:
+          type: string
+        hospitalSlug:
+          type: string
+        departmentId:
+          type: ["integer", "null"]
+        departmentName:
+          type: ["string", "null"]
+        departmentSlug:
+          type: ["string", "null"]
+    # OPD Schedule Management (Capability-009, ATLAS-009).
+    #
+    # An OPD Schedule is a schedule context attached to a Hospital
+    # (required), with an optional Department and/or optional Doctor
+    # Affiliation refining it further — e.g. "Cardiology OPD at Hospital A"
+    # (department only) or "Dr. Sharma's Cardiology OPD at Hospital A"
+    # (doctor-specific). At least one of departmentId/doctorAffiliationId
+    # must be present; that cross-field rule is enforced in the API layer
+    # (validators/routes), not this schema. The actual day/time windows
+    # live in the separate OpdScheduleSlot child entity, embedded here as
+    # `slots` for read convenience. Explicitly out of scope: appointment
+    # booking, tokens, patient queue, calendar recurrence, holiday
+    # overrides, doctor leave, weekly rotation, and notifications.
+    OpdScheduleStatus:
+      type: string
+      enum: [draft, published]
+    OpdScheduleSlot:
+      type: object
+      description: >-
+        A single recurring weekly day/time window belonging to an OPD
+        Schedule. dayOfWeek uses 0 (Sunday) - 6 (Saturday). startTime/endTime
+        are "HH:mm" strings with no timezone/date component.
+      required:
+        - id
+        - opdScheduleId
+        - dayOfWeek
+        - startTime
+        - endTime
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: integer
+        opdScheduleId:
+          type: integer
+        dayOfWeek:
+          type: integer
+          minimum: 0
+          maximum: 6
+        startTime:
+          type: string
+        endTime:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    OpdScheduleSlotInput:
+      type: object
+      required:
+        - dayOfWeek
+        - startTime
+        - endTime
+      properties:
+        dayOfWeek:
+          type: integer
+          minimum: 0
+          maximum: 6
+        startTime:
+          type: string
+          minLength: 1
+        endTime:
+          type: string
+          minLength: 1
+    SetOpdScheduleSlotsBody:
+      type: object
+      description: Replaces the full set of day/time slots for an OPD schedule.
+      required:
+        - slots
+      properties:
+        slots:
+          type: array
+          items:
+            $ref: "#/components/schemas/OpdScheduleSlotInput"
+    OpdSchedule:
+      type: object
+      required:
+        - id
+        - slug
+        - hospitalId
+        - hospitalName
+        - hospitalSlug
+        - title
+        - registrationRequired
+        - onlineRegistrationAvailable
+        - status
+        - verified
+        - createdAt
+        - updatedAt
+        - slots
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        hospitalId:
+          type: integer
+        hospitalName:
+          type: string
+        hospitalSlug:
+          type: string
+        departmentId:
+          type: ["integer", "null"]
+        departmentName:
+          type: ["string", "null"]
+        departmentSlug:
+          type: ["string", "null"]
+        doctorAffiliationId:
+          type: ["integer", "null"]
+        doctorName:
+          type: ["string", "null"]
+        doctorSlug:
+          type: ["string", "null"]
+        title:
+          type: string
+        registrationRequired:
+          type: boolean
+        onlineRegistrationAvailable:
+          type: boolean
+        notes:
+          type: ["string", "null"]
+        status:
+          $ref: "#/components/schemas/OpdScheduleStatus"
+        seoTitle:
+          type: ["string", "null"]
+        seoDescription:
+          type: ["string", "null"]
+        verified:
+          type: boolean
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        slots:
+          type: array
+          items:
+            $ref: "#/components/schemas/OpdScheduleSlot"
+    OpdScheduleInput:
+      type: object
+      required:
+        - hospitalId
+        - title
+      properties:
+        hospitalId:
+          type: integer
+        departmentId:
+          type: ["integer", "null"]
+        doctorAffiliationId:
+          type: ["integer", "null"]
+        title:
+          type: string
+          minLength: 1
+        registrationRequired:
+          type: boolean
+        onlineRegistrationAvailable:
+          type: boolean
+        notes:
+          type: ["string", "null"]
+        status:
+          $ref: "#/components/schemas/OpdScheduleStatus"
+        seoTitle:
+          type: ["string", "null"]
+        seoDescription:
+          type: ["string", "null"]
+        verified:
+          type: boolean
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+    OpdScheduleUpdate:
+      type: object
+      properties:
+        hospitalId:
+          type: integer
+        departmentId:
+          type: ["integer", "null"]
+        doctorAffiliationId:
+          type: ["integer", "null"]
+        title:
+          type: string
+          minLength: 1
+        registrationRequired:
+          type: boolean
+        onlineRegistrationAvailable:
+          type: boolean
+        notes:
+          type: ["string", "null"]
+        status:
+          $ref: "#/components/schemas/OpdScheduleStatus"
+        seoTitle:
+          type: ["string", "null"]
+        seoDescription:
+          type: ["string", "null"]
+        verified:
+          type: boolean
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+    # Registration Guidance Management (Capability-010, ATLAS-010).
+    #
+    # Domain model approved in
+    # docs/ATLAS-010-REGISTRATION-PATIENT-JOURNEY-DOMAIN-DESIGN.md. Attaches to
+    # exactly one of hospitalId/opdScheduleId — enforced in the API layer
+    # (validators/routes), not this schema. Whole-row precedence resolution
+    # (OPD Schedule's own row wins over its hospital's row) lives in the
+    # atlas-next data layer, not the API. Explicitly out of scope: live token
+    # numbers/queue position, appointment booking, payment, notifications,
+    # insurance verification, patient login/auth.
+    RegistrationGuidanceStatus:
+      type: string
+      enum: [draft, published]
+    RegistrationGuidance:
+      type: object
+      required:
+        - id
+        - hospitalId
+        - opdScheduleId
+        - registrationTiming
+        - walkInAllowed
+        - onlineRegistrationAvailable
+        - status
+        - verified
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: integer
+        hospitalId:
+          type: ["integer", "null"]
+        hospitalName:
+          type: ["string", "null"]
+        hospitalSlug:
+          type: ["string", "null"]
+        opdScheduleId:
+          type: ["integer", "null"]
+        opdScheduleTitle:
+          type: ["string", "null"]
+        opdScheduleSlug:
+          type: ["string", "null"]
+        registrationTiming:
+          type: string
+        counterLocation:
+          type: ["string", "null"]
+        walkInAllowed:
+          type: boolean
+        onlineRegistrationAvailable:
+          type: boolean
+        onlinePortalUrl:
+          type: ["string", "null"]
+        documentsRequired:
+          type: ["string", "null"]
+        firstVisitInstructions:
+          type: ["string", "null"]
+        followUpVisitInstructions:
+          type: ["string", "null"]
+        patientTips:
+          type: ["string", "null"]
+        status:
+          $ref: "#/components/schemas/RegistrationGuidanceStatus"
+        verified:
+          type: boolean
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    RegistrationGuidanceInput:
+      type: object
+      required:
+        - registrationTiming
+      properties:
+        hospitalId:
+          type: ["integer", "null"]
+        opdScheduleId:
+          type: ["integer", "null"]
+        registrationTiming:
+          type: string
+          minLength: 1
+        counterLocation:
+          type: ["string", "null"]
+        walkInAllowed:
+          type: boolean
+        onlineRegistrationAvailable:
+          type: boolean
+        onlinePortalUrl:
+          type: ["string", "null"]
+        documentsRequired:
+          type: ["string", "null"]
+        firstVisitInstructions:
+          type: ["string", "null"]
+        followUpVisitInstructions:
+          type: ["string", "null"]
+        patientTips:
+          type: ["string", "null"]
+        status:
+          $ref: "#/components/schemas/RegistrationGuidanceStatus"
+        verified:
+          type: boolean
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time
+    RegistrationGuidanceUpdate:
+      type: object
+      properties:
+        hospitalId:
+          type: ["integer", "null"]
+        opdScheduleId:
+          type: ["integer", "null"]
+        registrationTiming:
+          type: string
+          minLength: 1
+        counterLocation:
+          type: ["string", "null"]
+        walkInAllowed:
+          type: boolean
+        onlineRegistrationAvailable:
+          type: boolean
+        onlinePortalUrl:
+          type: ["string", "null"]
+        documentsRequired:
+          type: ["string", "null"]
+        firstVisitInstructions:
+          type: ["string", "null"]
+        followUpVisitInstructions:
+          type: ["string", "null"]
+        patientTips:
+          type: ["string", "null"]
+        status:
+          $ref: "#/components/schemas/RegistrationGuidanceStatus"
+        verified:
+          type: boolean
+        lastVerifiedAt:
+          type: ["string", "null"]
+          format: date-time

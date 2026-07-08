@@ -1,0 +1,331 @@
+Conduct a comprehensive domain design review for ATLAS-011 Editorial Workflow.
+
+This is the most important design review in the Atlas project so far.
+
+This is NOT another CRUD capability.
+
+It is the operating system for how Atlas will be maintained for years.
+
+Do NOT implement anything.
+
+Do NOT write database schema.
+
+Do NOT create migrations.
+
+Do NOT design API endpoints.
+
+Do NOT write frontend code.
+
+Do NOT propose implementation details.
+
+This task is purely a domain and workflow design exercise.
+
+-------------------------------------------------------
+FIRST UNDERSTAND THE PROJECT
+-------------------------------------------------------
+
+Before designing anything, review:
+
+- docs/PROJECT_CONTEXT.md
+- docs/DEVELOPER_GUIDE.md
+- docs/EDITORIAL_GUIDE.md
+- docs/ARCHITECTURE.md
+- docs/ENGINEERING_PRINCIPLES.md
+- docs/ROADMAP.md
+
+Also review all implemented Atlas capabilities (ATLAS-001 through ATLAS-010) so the design fits naturally into the existing architecture.
+
+-------------------------------------------------------
+VERY IMPORTANT DESIGN PRINCIPLE
+-------------------------------------------------------
+
+Atlas is NOT operated by a large editorial company.
+
+Atlas is operated by ONE founder.
+
+Assume there is exactly one person maintaining thousands of hospitals.
+
+The workflow must optimize for:
+
+- minimal clicks
+- minimum maintenance effort
+- fast verification
+- simplicity
+- scalability
+
+Never design enterprise bureaucracy.
+
+Never assume multiple approval levels.
+
+Never assume editorial departments.
+
+Never assume separate QA teams.
+
+Every feature must reduce the editor's workload.
+
+If a feature adds complexity without saving time, recommend against it.
+
+-------------------------------------------------------
+PRIMARY GOAL
+-------------------------------------------------------
+
+Design the editorial operating model for Atlas.
+
+Not database tables.
+
+Not APIs.
+
+Design HOW Atlas should work every day.
+
+Imagine opening Atlas every morning.
+
+What should the editor see?
+
+How should one hospital be reviewed?
+
+How should Atlas remind the editor?
+
+How should information remain trustworthy for years?
+
+-------------------------------------------------------
+QUESTIONS TO ANSWER
+-------------------------------------------------------
+
+1.
+
+Design the ideal editorial lifecycle.
+
+Do NOT assume traditional publishing workflows.
+
+Recommend the simplest lifecycle possible.
+
+For example:
+
+Needs Review
+↓
+
+Review Page
+↓
+
+Update if required
+↓
+
+Mark Verified
+↓
+
+Done
+
+If another lifecycle is better, explain why.
+
+-------------------------------------------------------
+
+2.
+
+How should verification work?
+
+How should Atlas know a hospital needs review?
+
+Should review dates differ for:
+
+- Hospital
+- Doctors
+- OPD
+- Registration
+- Guides
+- Medical Knowledge
+
+How should expired verification be shown?
+
+-------------------------------------------------------
+
+3.
+
+Source philosophy.
+
+Every fact should have a trusted source.
+
+Recommend:
+
+- official website
+- government portal
+- PDF
+- phone verification
+- hospital notice
+- editor observation
+
+How should Atlas remember sources?
+
+How much source information should be stored?
+
+-------------------------------------------------------
+
+4.
+
+Design the daily workflow.
+
+Imagine the editor opens Atlas at 9 AM.
+
+What should be the first screen?
+
+What should be prioritized?
+
+How should hospitals needing attention appear?
+
+How should completed work disappear automatically?
+
+-------------------------------------------------------
+
+5.
+
+Dashboard.
+
+Recommend a founder-first dashboard.
+
+Avoid analytics for the sake of analytics.
+
+Only include information that helps the editor decide:
+
+"What should I work on today?"
+
+-------------------------------------------------------
+
+6.
+
+Review experience.
+
+Design the fastest possible review process.
+
+How can one hospital be reviewed in under five minutes?
+
+Recommend UI concepts only.
+
+No implementation.
+
+-------------------------------------------------------
+
+7.
+
+Future AI.
+
+Atlas will eventually include AI.
+
+However:
+
+AI must NEVER publish information automatically.
+
+AI should only:
+
+- detect changes
+- compare documents
+- summarize PDFs
+- suggest updates
+- highlight inconsistencies
+
+Human approval must always remain mandatory.
+
+Recommend how AI fits into the workflow.
+
+-------------------------------------------------------
+
+8.
+
+Version history.
+
+Should Atlas remember:
+
+- previous values
+- previous verification dates
+- previous sources
+- previous editors
+
+Recommend the minimum history needed for a solo founder.
+
+-------------------------------------------------------
+
+9.
+
+Notifications.
+
+Recommend the simplest reminder system.
+
+Avoid unnecessary complexity.
+
+Should Atlas remind:
+
+- overdue reviews
+- source changes
+- expired verification
+- broken source links
+
+Which reminders actually save time?
+
+-------------------------------------------------------
+
+10.
+
+Integration.
+
+Explain how Editorial Workflow integrates with:
+
+- Hospitals
+- Departments
+- Facilities
+- Guides
+- Medical Knowledge
+- Doctors
+- OPD Schedules
+- Registration Guidance
+
+without creating duplicate concepts.
+
+-------------------------------------------------------
+
+11.
+
+MVP vs Future.
+
+Clearly separate:
+
+MVP
+
+Later
+
+Much Later
+
+Do not recommend building everything now.
+
+Keep MVP intentionally small.
+
+-------------------------------------------------------
+
+12.
+
+Critique.
+
+After completing the design,
+
+critique your own proposal.
+
+Identify:
+
+- unnecessary complexity
+- places where the workflow could become frustrating
+- opportunities to simplify further
+
+Recommend the simplest possible version that still scales to tens of thousands of hospitals.
+
+-------------------------------------------------------
+OUTPUT
+-------------------------------------------------------
+
+Produce a detailed design document only.
+
+Do not write code.
+
+Do not design tables.
+
+Do not design APIs.
+
+Do not think like a software engineer first.
+
+Think like the founder of Atlas who wants to maintain India's most trusted hospital information platform while working alone.

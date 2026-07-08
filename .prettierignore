@@ -1,0 +1,9 @@
+node_modules
+dist
+build
+.cache
+pnpm-lock.yaml
+*.tsbuildinfo
+# Replit-specific: migration backup directory and Next.js build output
+.migration-backup
+**/.next

@@ -1,0 +1,482 @@
+# ATLAS-010 — Registration Guidance Management
+
+## Objective
+
+Implement the Registration Guidance capability using the approved architecture from:
+
+docs/ATLAS-010-REGISTRATION-PATIENT-JOURNEY-DOMAIN-DESIGN.md
+
+This is a full implementation capability.
+
+Follow the existing Atlas architecture and patterns established by:
+
+- ATLAS-001 Hospital Management
+- ATLAS-003 Guide Management
+- ATLAS-004 Department Management
+- ATLAS-005 Facility Management
+- ATLAS-006 Medical Knowledge
+- ATLAS-008 Doctor Management
+- ATLAS-009 OPD Schedule Management
+
+Do not invent new architectural patterns.
+
+The approved design document is the source of truth.
+
+If implementation details are unclear, extend existing Atlas patterns instead of creating a new architecture.
+
+---
+
+# IMPORTANT IMPLEMENTATION REVIEW
+
+Before implementing anything:
+
+Review the existing OPD Schedule entity.
+
+ATLAS-009 introduced several registration-related fields directly on `opd_schedules`.
+
+Determine whether these duplicate the responsibilities of Registration Guidance.
+
+If duplication exists:
+
+- consolidate responsibility into Registration Guidance
+- preserve behaviour
+- avoid duplicate editable fields
+- document the decision in the implementation summary
+
+The goal is:
+
+**Registration information should have one editorial source of truth.**
+
+---
+
+# Objective of this capability
+
+Atlas already answers:
+
+Search
+
+↓
+
+Hospital
+
+↓
+
+Department
+
+↓
+
+Doctor
+
+↓
+
+OPD Schedule
+
+This capability completes the patient journey by answering:
+
+- How do I register?
+- Where should I go?
+- Which documents should I carry?
+- Can I register online?
+- What should first-time patients do?
+- What should follow-up patients do?
+
+This is editorial guidance.
+
+It is **not** appointment booking.
+
+---
+
+# T001 — Database
+
+Create:
+
+registration_guidance
+
+The design review recommends:
+
+One Registration Guidance row belongs to exactly one owner:
+
+- Hospital (default)
+OR
+- OPD Schedule (override)
+
+Never both.
+
+Do not create Department Registration.
+
+Department-specific behaviour should continue to flow through OPD Schedule.
+
+Follow existing Atlas conventions:
+
+- slug
+- status
+- verified
+- lastVerifiedAt
+- seoTitle
+- seoDescription
+- createdAt
+- updatedAt
+
+Run:
+
+pnpm --filter @workspace/db run push
+
+---
+
+# T002 — OpenAPI
+
+Add:
+
+RegistrationGuidance
+
+RegistrationGuidanceInput
+
+RegistrationGuidanceUpdate
+
+Routes:
+
+GET /registration-guidance
+
+POST /registration-guidance
+
+GET /registration-guidance/{id}
+
+PATCH /registration-guidance/{id}
+
+DELETE /registration-guidance/{id}
+
+GET /registration-guidance/hospital/{hospitalId}
+
+GET /registration-guidance/opd-schedule/{opdScheduleId}
+
+Run:
+
+pnpm --filter @workspace/api-spec run codegen
+
+---
+
+# T003 — API Server
+
+Implement:
+
+validators
+
+repository
+
+routes
+
+Follow the same architecture used by:
+
+Departments
+
+Facilities
+
+Doctors
+
+Medical Knowledge
+
+Repositories remain thin.
+
+No business logic inside repositories.
+
+No duplicate validation.
+
+---
+
+# T004 — atlas-next Server Data Layer
+
+Create:
+
+artifacts/atlas-next/lib/registration-guidance.ts
+
+Follow existing Atlas conventions:
+
+- graceful degradation
+- typed lookup errors
+- lists return []
+- Server Components only
+
+---
+
+# T005 — Admin
+
+Create:
+
+/admin/registration-guidance
+
+Support:
+
+- Create
+- Edit
+- Delete
+- Publish
+- Draft
+- Verification
+- SEO fields
+
+Editor must clearly choose:
+
+Hospital Guidance
+
+OR
+
+OPD Override
+
+Never both.
+
+The UI should make ownership obvious.
+
+---
+
+# T006 — Hospital Integration
+
+Replace the placeholder Registration section.
+
+Display:
+
+Registration Timing
+
+Registration Counter
+
+Walk-in Registration
+
+Online Registration
+
+Registration Portal
+
+Documents Required
+
+First Visit Process
+
+Follow-up Process
+
+Patient Tips
+
+Notes
+
+Hide the section if no Hospital Registration Guidance exists.
+
+---
+
+# T007 — OPD Integration
+
+Every OPD Schedule page should:
+
+Look for OPD-specific Registration Guidance.
+
+If one exists:
+
+Display it.
+
+Otherwise:
+
+Automatically fall back to the Hospital Registration Guidance.
+
+Important:
+
+Do NOT merge fields.
+
+Use whole-row precedence.
+
+Meaning:
+
+If OPD Guidance exists
+
+↓
+
+Display OPD Guidance
+
+Else
+
+↓
+
+Display Hospital Guidance
+
+---
+
+# T008 — Search
+
+Search Registration Guidance using:
+
+Hospital Name
+
+OPD Title
+
+Registration
+
+Documents
+
+Patient Tips
+
+Notes
+
+Simple substring search.
+
+No ranking.
+
+---
+
+# T009 — Homepage
+
+Do NOT add Registration Guidance to the homepage.
+
+---
+
+# T010 — SEO
+
+Registration Guidance does not receive standalone public pages.
+
+It exists only as sections inside:
+
+Hospital pages
+
+OPD Schedule pages
+
+Continue following Atlas SEO conventions.
+
+No new routes.
+
+---
+
+# T011 — Verification
+
+Run:
+
+pnpm run typecheck
+
+pnpm run lint
+
+Verify:
+
+CRUD
+
+Hospital Guidance
+
+OPD Override
+
+Hospital fallback
+
+Search
+
+Public rendering
+
+Error handling
+
+Metadata
+
+Create temporary test data.
+
+Verify all integrations.
+
+Remove temporary data afterwards.
+
+---
+
+# Constraints
+
+Do NOT implement:
+
+Appointment Booking
+
+Queue Management
+
+Token Numbers
+
+Payments
+
+Insurance
+
+Notifications
+
+Authentication
+
+AI
+
+Calendar Logic
+
+Holiday Overrides
+
+Doctor Leave
+
+Weekly Rotation
+
+Those belong to future capabilities.
+
+---
+
+# Deliverables
+
+Provide:
+
+1.
+
+Summary of implementation.
+
+2.
+
+Architecture decisions.
+
+3.
+
+Registration override resolution.
+
+4.
+
+Future extension points:
+
+Appointment
+
+AI
+
+Editorial Verification
+
+5.
+
+Explain whether registration-related fields were removed from OPD Schedule or intentionally retained.
+
+6.
+
+Confirm that nothing outside scope was implemented.
+
+---
+
+# Success Criteria
+
+After this capability Atlas should guide a patient through the complete journey:
+
+Search
+
+↓
+
+Hospital
+
+↓
+
+Department
+
+↓
+
+Doctor
+
+↓
+
+OPD Schedule
+
+↓
+
+Registration Guidance
+
+↓
+
+Visit Hospital
+
+Maintain the same engineering discipline established throughout Atlas:
+
+- Contract-first
+- Reusable architecture
+- Server Components
+- Thin repositories
+- Graceful degradation
+- No fake data
+- No unnecessary abstractions
+- Follow existing Atlas patterns wherever possible

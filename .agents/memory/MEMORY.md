@@ -1,0 +1,6 @@
+- [Drizzle push TTY](drizzle-push-tty.md) — drizzle-kit push blocks in non-TTY shells; use raw SQL via pg instead
+- [Atlas stack](atlas-stack.md) — Next.js 15 frontend + Express 5 API, pnpm workspace, Mode A codegen
+- [Atlas workflow env](atlas-workflow-env.md) — workflow names, ports, env vars for both services
+- [Atlas zod dep](atlas-zod-dep.md) — zod must be in dependencies (not devDependencies) for api-server
+- [Atlas migration complete](atlas-migration-complete.md) — canonical state after full migration + health check
+- [Editorial Workflow KPI](editorial-kpi.md) — five-minute review target; governs every UI decision in the editorial workflow

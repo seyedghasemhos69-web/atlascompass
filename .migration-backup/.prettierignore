@@ -1,0 +1,6 @@
+node_modules
+dist
+build
+.cache
+pnpm-lock.yaml
+*.tsbuildinfo

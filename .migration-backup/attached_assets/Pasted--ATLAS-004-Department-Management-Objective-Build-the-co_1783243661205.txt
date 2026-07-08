@@ -1,0 +1,397 @@
+# ATLAS-004 — Department Management
+
+## Objective
+
+Build the complete Department Management capability for Atlas.
+
+Departments are **canonical healthcare specialties**.
+
+A Department is **not owned by a hospital**.
+
+Hospitals reference Departments through a many-to-many relationship.
+
+Example:
+
+Cardiology
+
+↓
+
+AIIMS Delhi
+
+SMS Hospital Jaipur
+
+Apollo Delhi
+
+KGMU
+
+There must never be duplicate "Cardiology" records for different hospitals.
+
+Follow the same layered architecture already established by:
+
+* ATLAS-001 — Hospital Management
+* ATLAS-002 — Public Hospital Integration
+* ATLAS-003 — Guide Management
+
+Reuse existing project conventions wherever possible.
+
+---
+
+# Architectural Rules
+
+Department is a reusable knowledge entity.
+
+Do NOT create hospital-specific department records.
+
+Department information should be written once and reused everywhere.
+
+Use:
+
+Database
+
+↓
+
+Repository
+
+↓
+
+Validation
+
+↓
+
+API
+
+↓
+
+Admin
+
+↓
+
+Public Pages
+
+↓
+
+Search
+
+↓
+
+SEO
+
+Maintain consistency with the Hospital and Guide capabilities.
+
+---
+
+# T001 — Database Schema
+
+Create:
+
+* departments
+* hospital_departments (many-to-many)
+
+Files:
+
+lib/db/src/schema/departments.ts
+
+lib/db/src/schema/hospital-departments.ts
+
+lib/db/src/schema/index.ts
+
+Department fields:
+
+* id
+* slug
+* name
+* summary
+* overview
+* whatItTreats
+* commonSymptoms
+* whenToVisit
+* commonProcedures
+* seoTitle
+* seoDescription
+* status (Draft / Published)
+* verified
+* lastVerifiedAt
+* createdAt
+* updatedAt
+
+Important:
+
+Do NOT include hospitalId.
+
+Relationship must exist through hospital_departments.
+
+Then run:
+
+pnpm --filter @workspace/db run push
+
+---
+
+# T002 — OpenAPI
+
+Extend the OpenAPI specification.
+
+Add schemas:
+
+* Department
+* DepartmentInput
+* DepartmentUpdate
+
+Add endpoints:
+
+GET /departments
+
+POST /departments
+
+GET /departments/{id}
+
+PATCH /departments/{id}
+
+DELETE /departments/{id}
+
+GET /departments/slug/{slug}
+
+GET /departments/published
+
+GET /hospitals/{id}/departments
+
+PUT /departments/{id}/hospitals
+
+Generate client:
+
+pnpm --filter @workspace/api-spec run codegen
+
+---
+
+# T003 — API Server
+
+Create:
+
+DepartmentRepository
+
+Implement:
+
+* create
+* update
+* delete
+* findById
+* findBySlug
+* list
+* listPublished
+* listByHospital
+
+Create:
+
+* validators
+* routes
+* slug generation
+
+Use the same conventions already used for HospitalRepository and GuideRepository.
+
+No business logic inside repositories.
+
+---
+
+# T004 — Server Data Layer
+
+Create:
+
+artifacts/atlas-next/lib/departments.ts
+
+Server-side helpers:
+
+* getDepartmentBySlug()
+* listDepartments()
+* listPublishedDepartments()
+* listDepartmentsByHospital()
+
+Reuse the existing data-access pattern.
+
+---
+
+# T005 — Admin
+
+Create:
+
+/admin/departments
+
+Features:
+
+* List Departments
+* Create
+* Edit
+* Delete
+* Publish / Draft
+* Associate hospitals
+
+Keep the UI simple.
+
+Functionality is the priority.
+
+---
+
+# T006 — Public Department Pages
+
+Create:
+
+/departments
+
+/departments/[slug]
+
+Department page should contain:
+
+* Department Name
+* Summary
+* Overview
+* What this department treats
+* Common symptoms
+* When you should visit
+* Common procedures (placeholder)
+* Related hospitals
+* Related guides
+* Last verified
+* Verification badge
+
+Support:
+
+* Dynamic metadata
+* notFound()
+* error.tsx
+
+---
+
+# T007 — Hospital Integration
+
+Replace placeholder department cards on Hospital Profile pages.
+
+Load departments from the database.
+
+Each department card should display:
+
+* Department Name
+* Short summary
+* "View Department"
+
+Do not duplicate department content.
+
+---
+
+# T008 — Homepage Integration
+
+Create a "Popular Departments" section.
+
+Display the latest published departments.
+
+Hide the section if there are no published departments.
+
+Reuse existing design components.
+
+---
+
+# T009 — Search Integration
+
+Extend Search.
+
+Search results should now include:
+
+* Hospitals
+* Departments
+* Guides
+
+Simple substring matching only.
+
+No ranking.
+
+No AI.
+
+---
+
+# T010 — SEO
+
+Department page metadata:
+
+Title:
+
+<Department Name> | Atlas
+
+Description:
+
+Use seoDescription.
+
+Fallback:
+
+summary
+
+Prepare the architecture for future structured data but do not implement JSON-LD yet.
+
+---
+
+# T011 — Verification
+
+Run:
+
+* Workspace typecheck
+* Workspace lint
+* End-to-end tests
+
+Verify:
+
+* CRUD
+* Publish / Draft
+* Hospital association
+* Search
+* Homepage
+* Department page
+* Hospital page integration
+* 404 handling
+
+Clean up any test data before finishing.
+
+---
+
+# Constraints
+
+Do NOT implement:
+
+* Doctors
+* OPD schedules
+* AI
+* Authentication
+* Permissions
+* Comments
+* Ratings
+* Images
+* Media uploads
+* Rich text editor
+
+Keep using Server Components by default.
+
+Reuse existing architecture.
+
+Do not introduce duplicate patterns.
+
+---
+
+# Success Criteria
+
+Capability is complete when:
+
+* Department database exists.
+* Hospital ↔ Department relationship works.
+* CRUD API works.
+* Admin works.
+* Public department pages work.
+* Hospital pages display real departments.
+* Homepage displays departments.
+* Search includes departments.
+* Dynamic metadata works.
+* Typecheck passes.
+* Lint passes.
+* E2E tests pass.
+* Test data is cleaned up.
+
+At the end, provide:
+
+1. Summary of what was built.
+2. Architecture decisions made.
+3. Future integration points (Doctors, OPD schedules, Report Knowledge).
+4. Confirmation that no functionality outside the agreed scope was implemented.
